@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "Downloading";
 "DownloadManager" = "Download manager";
-"DownloadManagerDesc" = "Replaces 'Download' button action under the player with a Download Manager, which allows downloading Video, Audio, Thumbnail Image, and Copying Video Information.";
+"DownloadManagerDesc" = "Adds a Download button under the player that opens a Download Manager, which allows downloading Video, Audio, Thumbnail Image, and Copying Video Information.";
 "ReplaceDownloadMenu" = "Replace \"Download\" in menu";
 "ReplaceDownloadMenuDesc" = "Opens the YTPlus download form instead of the native one.";
 "PostManager" = "Save post information";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "Pins the Navigation bar so that it remains visible when scrolling down.";
 "NoSubbar" = "Hide Subbar";
 "NoSubbarDesc" = "Hides Subbar (All, New to you, Live etc.) under the Navigation bar.";
+"NoSubsBar" = "Hide subscriptions bar";
+"NoSubsBarDesc" = "Hides the bar with the channels you're subscribed to and the chips below it in the Subscriptions tab.";
 "LogoImage" = "Logo image";
 "LogoImageDesc" = "Replaces the YouTube logo with the one selected in the navigation bar.";
 "NoLogo" = "Remove logo";
@@ -411,6 +413,7 @@
 
 /* Tab bar options */
 "Tabbar" = "Tab bar";
+"NativeTabBar" = "Native tab bar";
 "Startup" = "Startup page";
 "FEwhat_to_watch" = "Home";
 "FEexplore" = "Explore";

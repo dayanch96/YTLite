@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "Téléchargement";
 "DownloadManager" = "Gestionnaire de téléchargement";
-"DownloadManagerDesc" = "Remplace l'action du bouton 'Télécharger' sous le lecteur par un Gestionnaire de téléchargement, permettant de télécharger la vidéo, l'audio, l'image miniature et de copier les informations de la vidéo.";
+"DownloadManagerDesc" = "Ajoute sous le lecteur un bouton Télécharger qui ouvre un Gestionnaire de téléchargement, permettant de télécharger la vidéo, l'audio, l'image miniature et de copier les informations de la vidéo.";
 "ReplaceDownloadMenu" = "Remplacer « Télécharger » dans le menu";
 "ReplaceDownloadMenuDesc" = "Ouvre le formulaire de téléchargement YTPlus au lieu de celui d'origine.";
 "PostManager" = "Gestionnaire de publications";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "Fixe la barre de navigation pour qu'elle reste visible lors du défilement.";
 "NoSubbar" = "Masquer la sous-barre";
 "NoSubbarDesc" = "Masque la sous-barre (Tous, Nouveautés, En direct, etc.) sous la barre de navigation.";
+"NoSubsBar" = "Masquer la barre des abonnements";
+"NoSubsBarDesc" = "Masque, dans l'onglet Abonnements, la barre des chaînes auxquelles vous êtes abonné et les filtres situés en dessous.";
 "LogoImage" = "Image du logo";
 "LogoImageDesc" = "Remplace le logo YouTube de la barre de navigation par celui sélectionné.";
 "NoLogo" = "Supprimer le logo";
@@ -411,6 +413,7 @@
 
 /* Tab bar options */
 "Tabbar" = "Barre d'onglets";
+"NativeTabBar" = "Barre d'onglets native";
 "Startup" = "Page de démarrage";
 "FEwhat_to_watch" = "Accueil";
 "FEexplore" = "Explorer";
