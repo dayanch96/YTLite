@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "İndirme";
 "DownloadManager" = "İndirme yöneticisi";
-"DownloadManagerDesc" = "Oynatıcının altındaki 'İndir' düğmesi eylemini, Video, Ses, Küçük Resim Görüntüsü indirmeye ve Video Bilgilerini Kopyalamaya olanak tanıyan bir İndirme Yöneticisi ile değiştirir.";
+"DownloadManagerDesc" = "Oynatıcının altına, Video, Ses, Küçük Resim Görüntüsü indirmeye ve Video Bilgilerini Kopyalamaya olanak tanıyan İndirme Yöneticisini açan bir indirme düğmesi ekler.";
 "ReplaceDownloadMenu" = "Menüdeki «İndir»i değiştir";
 "ReplaceDownloadMenuDesc" = "Yerleşik indirme yerine YTPlus indirme formunu açar.";
 "PostManager" = "Gönderi bilgisini kaydet";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "Gezinme çubuğunu sabitler, böylece aşağı kaydırırken görünür kalır.";
 "NoSubbar" = "Alt çubuğu gizle";
 "NoSubbarDesc" = "Gezinme çubuğunun altındaki Alt çubuğu (Hepsi, Sizin İçin Yeni, Canlı vb.) gizler.";
+"NoSubsBar" = "Abonelikler çubuğunu gizle";
+"NoSubsBarDesc" = "Abonelikler sekmesinde abone olduğunuz kanalların çubuğunu ve altındaki filtreleri gizler.";
 "LogoImage" = "Logo görseli";
 "LogoImageDesc" = "Gezinme çubuğundaki YouTube logosunu seçilen logoyla değiştirir.";
 "NoLogo" = "Logoyu kaldır";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "Ana sekmesinden canlı yayınları kaldırır.";
 "RemoveUpcomingLives" = "Yaklaşan canlı yayınları kaldır";
 "RemoveUpcomingLivesDesc" = "Akıştan planlanan canlı yayın duyurularını kaldırır.";
+"RemovePastLives" = "Geçmiş canlı yayınları kaldır";
+"RemovePastLivesDesc" = "Ana sayfa ve Abonelikler sekmelerinden sona ermiş canlı yayınların kayıtlarını kaldırır.";
 "RemoveHorizontalFeeds" = "Yatay akışları kaldır";
 "RemoveHorizontalFeedsDesc" = "Ana sekmesinden tüm yatay akışları (Haberler, İzlemeye Devam Et, Gönderi koleksiyonu, vb.) kaldırır.";
 "RemoveMoreTopics" = "\"Daha fazla konu\"yu kaldır";
@@ -170,7 +174,7 @@
 "Player.ButtonsFirstRow" = "Birinci satır düğmeleri";
 "Player.ButtonsSecondRow" = "İkinci satır düğmeleri";
 "LoopButton" = "Tekrarla düğmesi";
-"LoopButtonDesc" = "Mevcut videoyu tekrarlayan bir düğme gösterir. YouTube her yeni videoda tekrarı sıfırlar, bu nedenle mod her seferinde yeniden ayarlanır.";
+"LoopButtonDesc" = "Mevcut videoyu tekrarlayan bir düğme gösterir.";
 "FullscreenButton" = "Sağa tam ekran";
 "FullscreenButtonDesc" = "Döndürme kilidi açık olsa bile, YouTube'unkinden farklı bir yöne döndürülmüş tam ekran açan bir düğme ekler.";
 "PiPButton" = "Resim İçinde Resim düğmesi";
@@ -540,6 +544,8 @@
 "Interface" = "Arayüz";
 "LiquidGlass" = "Liquid Glass";
 "LiquidGlassDesc" = "Bazı öğeleri Liquid Glass stiline uyarlar.";
+"NativeTabBar" = "Yerel sekme çubuğu";
+"StickyTabBar" = "Sabit sekme çubuğu";
 "OledTheme" = "OLED teması";
 "OledThemeDesc" = "Tüm koyu renkleri siyaha çevirir";
 "OledKeyboard" = "OLED klavye";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "YouTube sürümünü sahte olarak göstererek eski arayüzü geri getirir";
 "DisableRTL" = "RTL formatlamayı devre dışı bırak";
 "DisableRTLDesc" = "Başlangıçta sağdan sola (RTL) görüntülenen diller için metni zorla soldan sağa (LTR) formatında görüntüler.";
+
+"AppIcon" = "Uygulama simgesi";
 
 "StartupAnimation" = "Başlangıç animasyonu";
 "StartupAnimationDesc" = "YouTube başlangıç yükleme animasyonunu gösterir";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "Kapat";
 
 "SleepTimer.EndOfVideo" = "Videonun sonu";
+"SleepTimer.EndAfter" = "Şu süre sonra bitir...";
 "SleepTimer.EndAt" = "Şu saatte bitir...";
 "SleepTimer.SelectTime" = "Zaman seç";
 "SleepTimer.SelectChapter" = "Bölüm seç";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "Başlangıçta önbelleği temizle";
 "ClearCacheAtStartDesc" = "Başlangıçta önbelleği otomatik olarak temizler.";
 "ClearCache" = "Önbelleği temizle";
+
+"ShareDeviceInfo" = "Cihaz bilgilerini paylaş";
+"ShareDeviceInfoDesc" = "Sürümleri, tweak ayarlarını ve yüklenen kütüphaneleri içeren bir arşiv. Hesap verileri, parolalar ve kanal listeleri dahil değildir.\n\nSistem çökme günlükleri: Ayarlar → Gizlilik ve Güvenlik → Analizler ve İyileştirmeler → Analiz Verileri.";
 
 "NoDonationReminder" = "Bağış hatırlatmasını kapat";
 "NoDonationReminderDesc" = "Nadiren gösterilen bağış hatırlatmasını devre dışı bırakır.";

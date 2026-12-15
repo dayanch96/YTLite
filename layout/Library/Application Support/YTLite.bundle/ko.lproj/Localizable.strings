@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "다운로드";
 "DownloadManager" = "다운로드 관리자";
-"DownloadManagerDesc" = "플레이어 아래의 '다운로드' 버튼을 동영상, 오디오, 썸네일 이미지 다운로드 및 동영상 정보 복사가 가능한 다운로드 관리자로 대체합니다.";
+"DownloadManagerDesc" = "플레이어 아래에 다운로드 버튼을 추가합니다. 이 버튼은 동영상, 오디오, 썸네일 이미지 다운로드 및 동영상 정보 복사가 가능한 다운로드 관리자를 엽니다.";
 "ReplaceDownloadMenu" = "메뉴의 '다운로드' 대체";
 "ReplaceDownloadMenuDesc" = "기본 다운로드 창 대신 YTPlus 다운로드 화면을 엽니다.";
 "PostManager" = "게시물 정보 저장";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "아래로 스크롤할 때 내비게이션 바가 화면 상단에 계속 보이도록 고정합니다.";
 "NoSubbar" = "하위 바 숨기기";
 "NoSubbarDesc" = "내비게이션 바 아래의 카테고리 칩 바(전체, 맞춤 동영상, 실시간 등)를 숨깁니다.";
+"NoSubsBar" = "구독 바 숨기기";
+"NoSubsBarDesc" = "구독 탭에서 구독 중인 채널 바와 그 아래의 카테고리 칩을 숨깁니다.";
 "LogoImage" = "로고 이미지";
 "LogoImageDesc" = "내비게이션 바의 YouTube 로고를 선택한 로고로 대체합니다.";
 "NoLogo" = "로고 제거";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "홈 탭에서 실시간 스트리밍 동영상을 제거합니다.";
 "RemoveUpcomingLives" = "예정된 스트리밍 제거";
 "RemoveUpcomingLivesDesc" = "피드에서 예정된 실시간 스트리밍 카드를 제거합니다.";
+"RemovePastLives" = "지난 스트리밍 제거";
+"RemovePastLivesDesc" = "홈 탭과 구독 탭에서 종료된 실시간 스트리밍의 녹화 영상을 제거합니다.";
 "RemoveHorizontalFeeds" = "가로 스크롤 피드 제거";
 "RemoveHorizontalFeedsDesc" = "홈 탭에서 모든 가로 스크롤 섹션(뉴스, 최근에 본 동영상, 게시물 모음 등)을 제거합니다.";
 "RemoveMoreTopics" = "\"추가 주제\" 제거";
@@ -540,6 +544,8 @@
 "Interface" = "인터페이스";
 "LiquidGlass" = "리퀴드 글래스 (Liquid Glass)";
 "LiquidGlassDesc" = "일부 UI 요소를 Liquid Glass 스타일로 변경합니다.";
+"NativeTabBar" = "기본 탭 바";
+"StickyTabBar" = "탭 바 고정";
 "OledTheme" = "OLED 블랙 테마";
 "OledThemeDesc" = "모든 어두운 색상을 완전한 검은색(#000000)으로 바꿉니다.";
 "OledKeyboard" = "OLED 키보드";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "이전 인터페이스로 돌아가도록 YouTube 앱 버전을 스푸핑합니다.";
 "DisableRTL" = "RTL 서식 비활성화";
 "DisableRTLDesc" = "오른쪽에서 왼쪽으로 읽는(RTL) 언어를 왼쪽에서 오른쪽으로 읽는(LTR) 서식으로 강제 표시합니다.";
+
+"AppIcon" = "앱 아이콘";
 
 "StartupAnimation" = "시작 애니메이션";
 "StartupAnimationDesc" = "YouTube 시작 로딩 애니메이션을 표시합니다.";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "닫기";
 
 "SleepTimer.EndOfVideo" = "동영상 종료 시";
+"SleepTimer.EndAfter" = "다음 시간 후 종료...";
 "SleepTimer.EndAt" = "종료 시각 지정...";
 "SleepTimer.SelectTime" = "시간 선택";
 "SleepTimer.SelectChapter" = "챕터 선택";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "시작 시 캐시 삭제";
 "ClearCacheAtStartDesc" = "앱 시작 시 자동으로 캐시를 정리합니다.";
 "ClearCache" = "캐시 삭제";
+
+"ShareDeviceInfo" = "기기 정보 공유";
+"ShareDeviceInfoDesc" = "버전, 트윅 설정, 로드된 라이브러리가 담긴 압축 파일입니다. 계정 정보, 암호, 채널 목록은 포함되지 않습니다.\n\n시스템 충돌 로그: 설정 → 개인정보 보호 및 보안 → 분석 및 향상 → 분석 데이터";
 
 "NoDonationReminder" = "후원 알림 비활성화";
 "NoDonationReminderDesc" = "가끔씩 표시되는 후원 요청 알림을 끕니다.";

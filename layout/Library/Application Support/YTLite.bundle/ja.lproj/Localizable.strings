@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "ダウンロード";
 "DownloadManager" = "ダウンロードマネージャー";
-"DownloadManagerDesc" = "プレーヤー下部の [ダウンロード] ボタンの動作をダウンロードマネージャーに置き換えます。これにより、動画、音声、サムネイル画像のダウンロードや動画情報のコピーが可能になります。";
+"DownloadManagerDesc" = "プレーヤーの下にダウンロードボタンを追加し、ダウンロードマネージャーを開きます。これにより、動画、音声、サムネイル画像のダウンロードや動画情報のコピーが可能になります。";
 "ReplaceDownloadMenu" = "メニューの「ダウンロード」を置き換える";
 "ReplaceDownloadMenuDesc" = "標準のダウンロードの代わりに YTPlus のダウンロード画面を開きます。";
 "PostManager" = "投稿情報を保存";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "スクロール中もナビゲーションバーを非表示にせず表示したままにします。";
 "NoSubbar" = "サブバーを非表示";
 "NoSubbarDesc" = "ナビゲーションバーの下にあるサブバー ([すべて]、[音楽]、[ニュース] など) を非表示にします。";
+"NoSubsBar" = "登録チャンネルバーを非表示";
+"NoSubsBarDesc" = "登録チャンネルタブで、登録しているチャンネルのバーとその下のフィルタを非表示にします。";
 "LogoImage" = "Logo image";
 "LogoImageDesc" = "Replaces the YouTube logo with the one selected in the navigation bar.";
 "NoLogo" = "Remove logo";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "[ホーム] タブからライブ配信を削除します。";
 "RemoveUpcomingLives" = "Remove upcoming streams";
 "RemoveUpcomingLivesDesc" = "Removes scheduled stream announcements from the feed.";
+"RemovePastLives" = "過去のライブ配信を削除";
+"RemovePastLivesDesc" = "[ホーム] タブと [登録チャンネル] タブから、終了したライブ配信のアーカイブを削除します。";
 "RemoveHorizontalFeeds" = "おすすめ欄を削除";
 "RemoveHorizontalFeedsDesc" = "ホームタブからおすすめ欄(もう一度見る、もう一度聴くなど)を削除します。";
 "RemoveMoreTopics" = "その他のトピックを削除";
@@ -170,7 +174,7 @@
 "Player.ButtonsFirstRow" = "First row buttons";
 "Player.ButtonsSecondRow" = "Second row buttons";
 "LoopButton" = "Loop button";
-"LoopButtonDesc" = "Displays a button that loops the current video. YouTube drops the loop on every new video, so the mode is set again each time.";
+"LoopButtonDesc" = "Displays a button that loops the current video.";
 "FullscreenButton" = "Fullscreen to the right";
 "FullscreenButtonDesc" = "Adds a button that opens fullscreen rotated the other way than the YouTube one, even with rotation lock on.";
 "PiPButton" = "Picture in Picture button";
@@ -540,6 +544,8 @@
 "Interface" = "インターフェース";
 "LiquidGlass" = "Liquid Glass";
 "LiquidGlassDesc" = "Adapts some elements to Liquid Glass.";
+"NativeTabBar" = "ネイティブタブバー";
+"StickyTabBar" = "タブバーを固定";
 "OledTheme" = "OLED テーマ";
 "OledThemeDesc" = "すべての暗い色を黒に変えます。";
 "OledKeyboard" = "OLED キーボード";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "YouTube のバージョンを偽装して、旧バージョンのインターフェースに戻します。";
 "DisableRTL" = "RTL フォーマットを無効化";
 "DisableRTLDesc" = "元々右から左(RTL)で表示される言語のテキストを、左から右(LTR)形式で表示するように強制します。";
+
+"AppIcon" = "アプリアイコン";
 
 "StartupAnimation" = "起動時のアニメーションを有効化";
 "StartupAnimationDesc" = "YouTube 起動時の読み込みアニメーションを有効化します。";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "Dismiss";
 
 "SleepTimer.EndOfVideo" = "End of video";
+"SleepTimer.EndAfter" = "End after...";
 "SleepTimer.EndAt" = "End at...";
 "SleepTimer.SelectTime" = "Select time";
 "SleepTimer.SelectChapter" = "Select chapter";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "起動時にキャッシュを消去";
 "ClearCacheAtStartDesc" = "起動時に自動的にキャッシュを削除します。";
 "ClearCache" = "キャッシュを削除";
+
+"ShareDeviceInfo" = "デバイス情報を共有";
+"ShareDeviceInfoDesc" = "バージョン、Tweakの設定、読み込まれたライブラリを含むアーカイブです。アカウント情報、パスワード、チャンネルリストは含まれません。\n\nシステムのクラッシュログ：設定 → プライバシーとセキュリティ → 解析と改善 → 解析データ";
 
 "NoDonationReminder" = "寄付のリマインダーを無効化";
 "NoDonationReminderDesc" = "ほとんど表示されない寄付のリマインダーを非表示にします。";

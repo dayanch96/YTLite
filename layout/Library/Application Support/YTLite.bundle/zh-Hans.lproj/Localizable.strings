@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "下载器";
 "DownloadManager" = "下载管理器";
-"DownloadManagerDesc" = "将播放器下方的“下载”按钮替换为“下载管理器”，可下载视频、音频、缩略图和复制视频信息。";
+"DownloadManagerDesc" = "在播放器下方添加一个下载按钮，用于打开“下载管理器”，可下载视频、音频、缩略图和复制视频信息。";
 "ReplaceDownloadMenu" = "替换菜单中的「下载」";
 "ReplaceDownloadMenuDesc" = "打开 YTPlus 的下载表单，而不是原生下载。";
 "PostManager" = "保存帖子信息";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "固定导航栏，使其在向下滚动时保持可见。";
 "NoSubbar" = "隐藏子栏";
 "NoSubbarDesc" = "隐藏导航栏下的子栏（全部、发现新视频、实时等）。";
+"NoSubsBar" = "隐藏订阅栏";
+"NoSubsBarDesc" = "在订阅标签页中隐藏已订阅频道栏及其下方的筛选标签。";
 "LogoImage" = "Logo标志";
 "LogoImageDesc" = "将导航栏中 YouTube 标志替换为选择的标志。";
 "NoLogo" = "移除标志";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "首页中移除直播。";
 "RemoveUpcomingLives" = "移除即将直播";
 "RemoveUpcomingLivesDesc" = "从视频流中移除已安排的直播预告。";
+"RemovePastLives" = "移除直播回放";
+"RemovePastLivesDesc" = "从“首页”和“订阅”标签页中移除已结束直播的回放。";
 "RemoveHorizontalFeeds" = "移除动态提要";
 "RemoveHorizontalFeedsDesc" = "首页中移除所有动态提要（新闻、继续观看、帖子集合等）。";
 "RemoveMoreTopics" = "移除“浏览更多主题”";
@@ -170,7 +174,7 @@
 "Player.ButtonsFirstRow" = "第一排按钮";
 "Player.ButtonsSecondRow" = "第二排按钮";
 "LoopButton" = "循环按钮";
-"LoopButtonDesc" = "显示一个循环播放当前视频的按钮。YouTube 会在每个新视频上取消循环，因此每次都会重新设置该模式。";
+"LoopButtonDesc" = "显示一个循环播放当前视频的按钮。";
 "FullscreenButton" = "向右全屏";
 "FullscreenButtonDesc" = "添加一个按钮，以与 YouTube 原版相反的方向旋转进入全屏，即使开启了旋转锁定也可用。";
 "PiPButton" = "画中画按钮";
@@ -540,6 +544,8 @@
 "Interface" = "界面项";
 "LiquidGlass" = "液态玻璃";
 "LiquidGlassDesc" = "使部分元素适配 Liquid Glass。";
+"NativeTabBar" = "原生标签栏";
+"StickyTabBar" = "固定标签栏";
 "OledTheme" = "OLED 主题";
 "OledThemeDesc" = "将所有深色变为黑色。";
 "OledKeyboard" = "OLED 键盘";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "仿冒 YouTube 版本，使其变回旧版界面。";
 "DisableRTL" = "禁用 RTL 格式";
 "DisableRTLDesc" = "对于最初以从右到左（RTL）显示的语言，强制以从左到右（LTR）格式显示文本。";
+
+"AppIcon" = "应用图标";
 
 "StartupAnimation" = "启动动画";
 "StartupAnimationDesc" = "显示 YouTube 启动加载动画。";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "关闭";
 
 "SleepTimer.EndOfVideo" = "视频结束";
+"SleepTimer.EndAfter" = "多久后结束...";
 "SleepTimer.EndAt" = "结束于...";
 "SleepTimer.SelectTime" = "选择时间";
 "SleepTimer.SelectChapter" = "选择章节";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "启动时清除缓存";
 "ClearCacheAtStartDesc" = "“YouTube”启动时自动清除缓存。";
 "ClearCache" = "清除缓存";
+
+"ShareDeviceInfo" = "分享设备信息";
+"ShareDeviceInfoDesc" = "包含版本、插件设置和已加载的库的压缩包。不包含账号数据、密码和频道列表。\n\n系统崩溃日志：设置 → 隐私与安全性 → 分析与改进 → 分析数据";
 
 "NoDonationReminder" = "禁用捐赠提醒";
 "NoDonationReminderDesc" = "关闭偶尔显示的捐赠提醒。";

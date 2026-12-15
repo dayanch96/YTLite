@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "Scaricamento";
 "DownloadManager" = "Gestore dei download";
-"DownloadManagerDesc" = "Sostituisce il bottone 'Download' sotto al player con un Gestore dei Download, che consente lo scaricamento di Video, Audio, Immagine di Copertina, e copiare le informazioni del video.";
+"DownloadManagerDesc" = "Aggiunge sotto al player un pulsante di download che apre il Gestore dei Download, che consente lo scaricamento di Video, Audio, Immagine di Copertina, e copiare le informazioni del video.";
 "ReplaceDownloadMenu" = "Sostituisci «Scarica» nel menu";
 "ReplaceDownloadMenuDesc" = "Apre il modulo di download di YTPlus invece di quello nativo.";
 "PostManager" = "Salva le informazioni di un post";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "Fissa la barra di navigazione cosicché rimanga visibile quando si scorre verso il basso.";
 "NoSubbar" = "Nascondi la barra inferiore";
 "NoSubbarDesc" = "Nasconde la barra inferiore (All, New to you, Live ecc.) sotto alla barra di navigazione.";
+"NoSubsBar" = "Nascondi la barra delle iscrizioni";
+"NoSubsBarDesc" = "Nasconde la barra con i canali a cui sei iscritto e i filtri sottostanti nella scheda Iscrizioni.";
 "LogoImage" = "Logo image";
 "LogoImageDesc" = "Replaces the YouTube logo with the one selected in the navigation bar.";
 "NoLogo" = "Remove logo";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "Rimuove i video Live dalla Home.";
 "RemoveUpcomingLives" = "Remove upcoming streams";
 "RemoveUpcomingLivesDesc" = "Removes scheduled stream announcements from the feed.";
+"RemovePastLives" = "Rimuovi le dirette concluse";
+"RemovePastLivesDesc" = "Rimuove le registrazioni delle dirette concluse dalle tab Home e Iscrizioni.";
 "RemoveHorizontalFeeds" = "Rimuovi feed orizzontali";
 "RemoveHorizontalFeedsDesc" = "Rimuove tutti i feed orizzontali (News, Continua a guardare, ecc.) dalla Home.";
 "RemoveMoreTopics" = "Rimuovi \"Più argomenti\"";
@@ -170,7 +174,7 @@
 "Player.ButtonsFirstRow" = "First row buttons";
 "Player.ButtonsSecondRow" = "Second row buttons";
 "LoopButton" = "Loop button";
-"LoopButtonDesc" = "Displays a button that loops the current video. YouTube drops the loop on every new video, so the mode is set again each time.";
+"LoopButtonDesc" = "Displays a button that loops the current video.";
 "FullscreenButton" = "Fullscreen to the right";
 "FullscreenButtonDesc" = "Adds a button that opens fullscreen rotated the other way than the YouTube one, even with rotation lock on.";
 "PiPButton" = "Picture in Picture button";
@@ -540,6 +544,8 @@
 "Interface" = "Interfaccia";
 "LiquidGlass" = "Liquid Glass";
 "LiquidGlassDesc" = "Adapts some elements to Liquid Glass.";
+"NativeTabBar" = "Barra delle schede nativa";
+"StickyTabBar" = "Tab bar fissa";
 "OledTheme" = "Tema OLED";
 "OledThemeDesc" = "Rende neri tutti i colori scuri";
 "OledKeyboard" = "Tastiera OLED";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "Cammuffa la versione YouTube cosicché torni la vecchia interfaccia";
 "DisableRTL" = "Disattiva formattazione RTL";
 "DisableRTLDesc" = "Mostra forzatamente il testo nel formato left-to-right (LTR) per lingue che sono inizialmente visualizzate in right-to-left (RTL).";
+
+"AppIcon" = "Icona dell'app";
 
 "StartupAnimation" = "Animazione di Avvio";
 "StartupAnimationDesc" = "Mostra l'animazione di caricamento di YouTube.";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "Dismiss";
 
 "SleepTimer.EndOfVideo" = "End of video";
+"SleepTimer.EndAfter" = "End after...";
 "SleepTimer.EndAt" = "End at...";
 "SleepTimer.SelectTime" = "Select time";
 "SleepTimer.SelectChapter" = "Select chapter";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "Cancella cache allo startup";
 "ClearCacheAtStartDesc" = "Cancella automaticamente la cache allo startup.";
 "ClearCache" = "Cancella cache";
+
+"ShareDeviceInfo" = "Condividi informazioni dispositivo";
+"ShareDeviceInfoDesc" = "Un archivio con versioni, impostazioni del tweak e librerie caricate. Non include dati dell'account, password o elenchi di canali.\n\nLog dei crash di sistema: Impostazioni → Privacy e sicurezza → Analisi e miglioramenti → Dati di analisi.";
 
 "NoDonationReminder" = "Disattiva promemoria donazioni";
 "NoDonationReminderDesc" = "Disattiva il promemoria delle donazioni mostrato di rado.";

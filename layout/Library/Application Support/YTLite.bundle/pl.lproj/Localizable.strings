@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "Pobieranie";
 "DownloadManager" = "Menedżer pobierania";
-"DownloadManagerDesc" = "Zastępuje działanie przycisku 'Pobierz' pod odtwarzaczem Menedżerem pobierania, który pozwala na pobieranie wideo, audio, obrazu miniatury oraz kopiowanie informacji o wideo.";
+"DownloadManagerDesc" = "Dodaje pod odtwarzaczem przycisk pobierania, który otwiera Menedżer pobierania pozwalający na pobieranie wideo, audio, obrazu miniatury oraz kopiowanie informacji o wideo.";
 "ReplaceDownloadMenu" = "Zamień «Pobierz» w menu";
 "ReplaceDownloadMenuDesc" = "Otwiera formularz pobierania YTPlus zamiast natywnego.";
 "PostManager" = "Zapisz informacje o poście";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "Przypina pasek nawigacji, aby pozostał widoczny podczas przewijania w dół.";
 "NoSubbar" = "Ukryj pasek podrzędny";
 "NoSubbarDesc" = "Ukrywa pasek podrzędny (Wszystkie, Nowe dla Ciebie, Na żywo itp.) pod paskiem nawigacji.";
+"NoSubsBar" = "Ukryj pasek subskrypcji";
+"NoSubsBarDesc" = "Ukrywa pasek z subskrybowanymi kanałami i filtry pod nim w karcie Subskrypcje.";
 "LogoImage" = "Logo";
 "LogoImageDesc" = "Zamienia na pasku nawigacji logo YouTube.";
 "NoLogo" = "Brak";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "Usuwa filmy na żywo z zakładki Główna.";
 "RemoveUpcomingLives" = "Usuń nadchodzące transmisje";
 "RemoveUpcomingLivesDesc" = "Usuwa z kanału zapowiedzi zaplanowanych transmisji.";
+"RemovePastLives" = "Usuń zakończone transmisje";
+"RemovePastLivesDesc" = "Usuwa nagrania zakończonych transmisji na żywo z zakładek Główna i Subskrypcje.";
 "RemoveHorizontalFeeds" = "Usuń poziome kanały";
 "RemoveHorizontalFeedsDesc" = "Usuwa wszystkie poziome kanały (Wiadomości, Kontynuuj oglądanie, Kolekcja postów itp.) z zakładki Główna.";
 "RemoveMoreTopics" = "Usuń \"Więcej tematów\"";
@@ -170,7 +174,7 @@
 "Player.ButtonsFirstRow" = "Przyciski pierwszego rzędu";
 "Player.ButtonsSecondRow" = "Przyciski drugiego rzędu";
 "LoopButton" = "Przycisk zapętlania";
-"LoopButtonDesc" = "Wyświetla przycisk zapętlający bieżący film. YouTube wyłącza zapętlanie po każdym nowym filmie, dlatego tryb jest za każdym razem ustawiany ponownie.";
+"LoopButtonDesc" = "Wyświetla przycisk zapętlający bieżący film.";
 "FullscreenButton" = "Pełny ekran z obrotem w prawo";
 "FullscreenButtonDesc" = "Dodaje przycisk otwierający pełny ekran obrócony przeciwnie niż przycisk YouTube, nawet przy włączonej blokadzie obrotu.";
 "PiPButton" = "Przycisk Obraz w obrazie";
@@ -540,6 +544,8 @@
 "Interface" = "Interfejs";
 "LiquidGlass" = "Liquid Glass";
 "LiquidGlassDesc" = "Dostosowuje niektóre elementy do stylu Liquid Glass.";
+"NativeTabBar" = "Natywny pasek kart";
+"StickyTabBar" = "Przypięty pasek kart";
 "OledTheme" = "Motyw OLED";
 "OledThemeDesc" = "Zamienia wszystkie ciemne kolory na czarne";
 "OledKeyboard" = "Klawiatura OLED";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "Podszywa się pod wersję YouTube, aby przywrócić stary interfejs";
 "DisableRTL" = "Wyłącz formatowanie RTL";
 "DisableRTLDesc" = "Wymusza wyświetlanie tekstu w formacie od lewej do prawej (LTR) dla języków, które są pierwotnie wyświetlane od prawej do lewej (RTL).";
+
+"AppIcon" = "Ikona aplikacji";
 
 "StartupAnimation" = "Animacja startowa";
 "StartupAnimationDesc" = "Wyświetla animację ładowania YouTube.";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "Zamknij";
 
 "SleepTimer.EndOfVideo" = "Koniec filmu";
+"SleepTimer.EndAfter" = "Zakończ za...";
 "SleepTimer.EndAt" = "Zakończ o...";
 "SleepTimer.SelectTime" = "Wybierz czas";
 "SleepTimer.SelectChapter" = "Wybierz rozdział";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "Wyczyść pamięć podręczną przy starcie";
 "ClearCacheAtStartDesc" = "Automatycznie czyści pamięć podręczną przy starcie.";
 "ClearCache" = "Wyczyść pamięć podręczną";
+
+"ShareDeviceInfo" = "Udostępnij informacje o urządzeniu";
+"ShareDeviceInfoDesc" = "Archiwum z wersjami, ustawieniami tweaka i załadowanymi bibliotekami. Nie zawiera danych konta, haseł ani list kanałów.\n\nSystemowe logi awarii: Ustawienia → Prywatność i ochrona → Analiza i ulepszenia → Dane analizy.";
 
 "NoDonationReminder" = "Wyłącz przypomnienie o darowiznach";
 "NoDonationReminderDesc" = "Wyłącza rzadko pokazywane przypomnienie o darowiznach.";

@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "Téléchargement";
 "DownloadManager" = "Gestionnaire de téléchargement";
-"DownloadManagerDesc" = "Remplace l'action du bouton 'Télécharger' sous le lecteur par un Gestionnaire de téléchargement, permettant de télécharger la vidéo, l'audio, l'image miniature et de copier les informations de la vidéo.";
+"DownloadManagerDesc" = "Ajoute sous le lecteur un bouton de téléchargement qui ouvre le Gestionnaire de téléchargement, permettant de télécharger la vidéo, l'audio, l'image miniature et de copier les informations de la vidéo.";
 "ReplaceDownloadMenu" = "Remplacer « Télécharger » dans le menu";
 "ReplaceDownloadMenuDesc" = "Ouvre le formulaire de téléchargement YTPlus au lieu de celui d'origine.";
 "PostManager" = "Gestionnaire de publications";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "Fixe la barre de navigation pour qu'elle reste visible lors du défilement.";
 "NoSubbar" = "Masquer la sous-barre";
 "NoSubbarDesc" = "Masque la sous-barre (Tous, Nouveautés, En direct, etc.) sous la barre de navigation.";
+"NoSubsBar" = "Masquer la barre des abonnements";
+"NoSubsBarDesc" = "Masque la barre des chaînes auxquelles vous êtes abonné et les filtres en dessous dans l'onglet Abonnements.";
 "LogoImage" = "Image du logo";
 "LogoImageDesc" = "Remplace le logo YouTube de la barre de navigation par celui sélectionné.";
 "NoLogo" = "Supprimer le logo";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "Supprime les vidéos en direct de l'onglet Accueil.";
 "RemoveUpcomingLives" = "Supprimer les directs à venir";
 "RemoveUpcomingLivesDesc" = "Supprime du flux les annonces de directs programmés.";
+"RemovePastLives" = "Supprimer les rediffusions de directs";
+"RemovePastLivesDesc" = "Supprime les enregistrements de directs terminés des onglets Accueil et Abonnements.";
 "RemoveHorizontalFeeds" = "Supprimer les fils horizontaux";
 "RemoveHorizontalFeedsDesc" = "Supprime tous les fils horizontaux (Actualités, Continuer à regarder, Collections de publications, etc.) de l'onglet Accueil.";
 "RemoveMoreTopics" = "Supprimer \"Plus de sujets\"";
@@ -540,6 +544,8 @@
 "Interface" = "Interface";
 "LiquidGlass" = "Liquid Glass";
 "LiquidGlassDesc" = "Adapte certains éléments à Liquid Glass.";
+"NativeTabBar" = "Barre d'onglets native";
+"StickyTabBar" = "Barre d'onglets fixe";
 "OledTheme" = "Thème OLED";
 "OledThemeDesc" = "Change toutes les couleurs sombres en noir OLED";
 "OledKeyboard" = "Clavier OLED";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "Usurpe la version de YouTube pour revenir à l'ancienne interface";
 "DisableRTL" = "Désactiver le formatage de droite à gauche";
 "DisableRTLDesc" = "Affiche le texte de force en format de gauche à droite (LTR) pour les langues qui sont initialement affichées de droite à gauche (RTL).";
+
+"AppIcon" = "Icône de l'application";
 
 "StartupAnimation" = "Animation de démarrage";
 "StartupAnimationDesc" = "Affiche l'animation de chargement de YouTube au démarrage";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "Fermer";
 
 "SleepTimer.EndOfVideo" = "Fin de la vidéo";
+"SleepTimer.EndAfter" = "Finir après…";
 "SleepTimer.EndAt" = "Finir à…";
 "SleepTimer.SelectTime" = "Choisir une durée";
 "SleepTimer.SelectChapter" = "Choisir un chapitre";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "Effacer le cache au démarrage";
 "ClearCacheAtStartDesc" = "Efface automatiquement le cache au démarrage.";
 "ClearCache" = "Effacer le cache";
+
+"ShareDeviceInfo" = "Partager les infos de l'appareil";
+"ShareDeviceInfoDesc" = "Une archive avec les versions, les réglages du tweak et les bibliothèques chargées. Elle ne contient ni données de compte, ni mots de passe, ni listes de chaînes.\n\nJournaux de plantage du système : Réglages → Confidentialité et sécurité → Analyse et améliorations → Données d'analyse.";
 
 "NoDonationReminder" = "Désactiver le rappel de don";
 "NoDonationReminderDesc" = "Désactive le rappel de don rarement affiché.";

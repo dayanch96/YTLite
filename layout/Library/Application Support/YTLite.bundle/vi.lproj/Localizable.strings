@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "Tải nội dung";
 "DownloadManager" = "Trình quản lý tải xuống";
-"DownloadManagerDesc" = "Khi bật, nhấn nút \"Tải xuống\" dưới trình phát sẽ mở trình quản lý tải xuống, cho phép bạn tải video, âm thanh, lưu và sao chép hình thu nhỏ hoặc thông tin video.";
+"DownloadManagerDesc" = "Thêm nút tải xuống dưới trình phát để mở trình quản lý tải xuống, cho phép bạn tải video, âm thanh, lưu và sao chép hình thu nhỏ hoặc thông tin video.";
 "ReplaceDownloadMenu" = "Thay thế «Tải xuống» trong menu";
 "ReplaceDownloadMenuDesc" = "Mở biểu mẫu tải xuống của YTPlus thay vì bản gốc.";
 "PostManager" = "Lưu bài đăng";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "Không ẩn thanh điều hướng khi lướt xem.";
 "NoSubbar" = "Ẩn thanh phụ";
 "NoSubbarDesc" = "Ẩn dải các nút phụ dưới thanh điều hướng (Tất cả, Đề xuất mới, Trực tiếp, v.v.).";
+"NoSubsBar" = "Ẩn thanh kênh đăng ký";
+"NoSubsBarDesc" = "Ẩn thanh các kênh bạn đã đăng ký và các nút phụ bên dưới trong tab Kênh đăng ký.";
 "LogoImage" = "Hình ảnh biểu trưng";
 "LogoImageDesc" = "Thay thế biểu trưng YouTube trên thanh điều hướng bằng hình ảnh đã chọn.";
 "NoLogo" = "Ẩn biểu trưng";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "Ẩn các video trực tiếp khỏi tab Trang chủ.";
 "RemoveUpcomingLives" = "Remove upcoming streams";
 "RemoveUpcomingLivesDesc" = "Removes scheduled stream announcements from the feed.";
+"RemovePastLives" = "Ẩn video phát trực tiếp đã kết thúc";
+"RemovePastLivesDesc" = "Ẩn bản ghi của các buổi phát trực tiếp đã kết thúc khỏi tab Trang chủ và Đăng ký.";
 "RemoveHorizontalFeeds" = "Ẩn nội dung được bố trí ngang";
 "RemoveHorizontalFeedsDesc" = "Ẩn phần nội dung được bố trí theo chiều ngang khỏi tab Trang chủ (Tin tức hàng đầu, Tiếp tục xem, v.v.).";
 "RemoveMoreTopics" = "Ẩn chủ đề khác";
@@ -170,7 +174,7 @@
 "Player.ButtonsFirstRow" = "First row buttons";
 "Player.ButtonsSecondRow" = "Second row buttons";
 "LoopButton" = "Loop button";
-"LoopButtonDesc" = "Displays a button that loops the current video. YouTube drops the loop on every new video, so the mode is set again each time.";
+"LoopButtonDesc" = "Displays a button that loops the current video.";
 "FullscreenButton" = "Fullscreen to the right";
 "FullscreenButtonDesc" = "Adds a button that opens fullscreen rotated the other way than the YouTube one, even with rotation lock on.";
 "PiPButton" = "Picture in Picture button";
@@ -540,6 +544,8 @@
 "Interface" = "Giao diện";
 "LiquidGlass" = "Liquid Glass";
 "LiquidGlassDesc" = "Adapts some elements to Liquid Glass.";
+"NativeTabBar" = "Thanh tab gốc";
+"StickyTabBar" = "Thanh tab cố định";
 "OledTheme" = "Chủ đề OLED";
 "OledThemeDesc" = "Chuyển tất cả màu tối thành màu đen tuyền.";
 "OledKeyboard" = "Bàn phím OLED";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "Giả mạo phiên bản YouTube để sử dụng giao diện cũ.";
 "DisableRTL" = "Tắt định dạng RTL";
 "DisableRTLDesc" = "Buộc hiển thị tất cả văn bản theo định dạng từ trái sang phải (LTR), kể cả các ngôn ngữ sử dụng định dạng từ phải sang trái (RTL).";
+
+"AppIcon" = "Biểu tượng ứng dụng";
 
 "StartupAnimation" = "Hoạt ảnh khởi động";
 "StartupAnimationDesc" = "Hiển thị hoạt ảnh khởi động YouTube";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "Bỏ qua";
 
 "SleepTimer.EndOfVideo" = "Kết thúc video";
+"SleepTimer.EndAfter" = "Kết thúc sau...";
 "SleepTimer.EndAt" = "Kết thúc tại...";
 "SleepTimer.SelectTime" = "Chọn thời gian";
 "SleepTimer.SelectChapter" = "Select chapter";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "Xóa bộ nhớ đệm khi khởi động";
 "ClearCacheAtStartDesc" = "Tự động xóa bộ nhớ đệm khi khởi động ứng dụng.";
 "ClearCache" = "Xóa bộ nhớ đệm";
+
+"ShareDeviceInfo" = "Chia sẻ thông tin thiết bị";
+"ShareDeviceInfoDesc" = "Tệp nén gồm các phiên bản, cài đặt tweak và thư viện đã tải. Không bao gồm dữ liệu tài khoản, mật khẩu hay danh sách kênh.\n\nNhật ký crash của hệ thống: Cài đặt → Quyền riêng tư & Bảo mật → Phân tích & Cải tiến → Dữ liệu phân tích.";
 
 "NoDonationReminder" = "Tắt nhắc nhở quyên góp";
 "NoDonationReminderDesc" = "Tắt lời nhắc quyên góp, thông báo này hiếm khi được hiển thị.";

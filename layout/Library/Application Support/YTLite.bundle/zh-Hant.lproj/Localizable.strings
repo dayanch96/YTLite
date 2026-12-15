@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "下載";
 "DownloadManager" = "下載管理器";
-"DownloadManagerDesc" = "將播放器下方的\"下載\"按鈕更換為\"下載管理器\"，該管理器允許下載影片、音訊、縮圖，和複製影片資訊";
+"DownloadManagerDesc" = "在播放器下方新增一個下載按鈕，用於開啟「下載管理器」，該管理器允許下載影片、音訊、縮圖，和複製影片資訊";
 "ReplaceDownloadMenu" = "取代選單中的「下載」";
 "ReplaceDownloadMenuDesc" = "開啟 YTPlus 的下載表單，而不是原生下載";
 "PostManager" = "儲存貼文資訊";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "向下滑動時保持可見狀態";
 "NoSubbar" = "隱藏子導覽列";
 "NoSubbarDesc" = "隱藏導覽列下的子導覽列（全部、讓您耳目一新的影片、直播中…等）";
+"NoSubsBar" = "隱藏訂閱列";
+"NoSubsBarDesc" = "在訂閱內容分頁中隱藏已訂閱頻道列及其下方的篩選標籤。";
 "LogoImage" = "標誌圖片";
 "LogoImageDesc" = "將 YouTube 標誌替換為在導覽列中選擇的圖片";
 "NoLogo" = "移除標誌";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "從首頁移除直播影片";
 "RemoveUpcomingLives" = "移除即將播出的直播";
 "RemoveUpcomingLivesDesc" = "從動態消息中移除已排程的直播預告";
+"RemovePastLives" = "移除直播重播";
+"RemovePastLivesDesc" = "從「首頁」和「訂閱內容」標籤中移除已結束直播的重播影片";
 "RemoveHorizontalFeeds" = "移除橫向動態";
 "RemoveHorizontalFeedsDesc" = "從首頁移除所有橫向動態（新聞、繼續觀看、貼文合輯…等）";
 "RemoveMoreTopics" = "移除\"更多主題\"";
@@ -170,7 +174,7 @@
 "Player.ButtonsFirstRow" = "第一排按鈕";
 "Player.ButtonsSecondRow" = "第二排按鈕";
 "LoopButton" = "循環播放按鈕";
-"LoopButtonDesc" = "顯示可循環播放目前影片的按鈕，由於 YouTube 會在切換新影片時取消循環，因此每次皆需重新設定此模式";
+"LoopButtonDesc" = "顯示可循環播放目前影片的按鈕";
 "FullscreenButton" = "向右旋轉進入全螢幕";
 "FullscreenButtonDesc" = "提供一個與 YouTube 預設旋轉方向相反的全螢幕按鈕，即使鎖定了螢幕旋轉也能正常切換";
 "PiPButton" = "子母畫面（PiP）按鈕";
@@ -540,6 +544,8 @@
 "Interface" = "介面";
 "LiquidGlass" = "Liquid Glass";
 "LiquidGlassDesc" = "使部分元素適應 Liquid Glass 主題";
+"NativeTabBar" = "原生標籤列";
+"StickyTabBar" = "固定標籤列";
 "OledTheme" = "OLED 主題";
 "OledThemeDesc" = "將所有深色改為黑色";
 "OledKeyboard" = "OLED 鍵盤";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "偽裝 YouTube 版本，讓介面變回舊版";
 "DisableRTL" = "停用 RTL 格式";
 "DisableRTLDesc" = "強制將初始顯示從右到左（RTL）格式的語言，改為從左到右（LTR）顯示";
+
+"AppIcon" = "App 圖示";
 
 "StartupAnimation" = "啟動動畫";
 "StartupAnimationDesc" = "顯示 YouTube 開啟時的載入動畫";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "略過";
 
 "SleepTimer.EndOfVideo" = "影片結束時";
+"SleepTimer.EndAfter" = "多久後結束...";
 "SleepTimer.EndAt" = "結束於…";
 "SleepTimer.SelectTime" = "選擇時間";
 "SleepTimer.SelectChapter" = "選擇章節";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "啟動時清除快取";
 "ClearCacheAtStartDesc" = "開啟 YouTube 時，自動清除快取";
 "ClearCache" = "清除快取";
+
+"ShareDeviceInfo" = "分享裝置資訊";
+"ShareDeviceInfoDesc" = "包含版本、插件設定和已載入的函式庫的壓縮檔。不包含帳號資料、密碼和頻道清單。\n\n系統當機記錄：設定 → 隱私權與安全性 → 分析與改進功能 → 分析資料";
 
 "NoDonationReminder" = "停用捐款提醒";
 "NoDonationReminderDesc" = "關閉偶爾顯示的捐款提醒";

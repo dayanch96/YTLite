@@ -29,7 +29,7 @@
 /* Downloading options */
 "Downloading" = "Descargar";
 "DownloadManager" = "Gestor de descargas";
-"DownloadManagerDesc" = "Sustituye la acción del botón 'Descargar' bajo el reproductor por un Gestor de Descargas, que permite descargar Vídeo, Audio, Imagen en Miniatura y Copiar Información de Vídeo.";
+"DownloadManagerDesc" = "Añade bajo el reproductor un botón de descarga que abre el Gestor de Descargas, que permite descargar Vídeo, Audio, Imagen en Miniatura y Copiar Información de Vídeo.";
 "ReplaceDownloadMenu" = "Reemplazar «Descargar» en el menú";
 "ReplaceDownloadMenuDesc" = "Abre el formulario de descarga de YTPlus en lugar del nativo.";
 "PostManager" = "Guardar información de post";
@@ -92,6 +92,8 @@
 "StickyNavbarDesc" = "Mantiene fija la barra de navegación para que permanezca visible al desplazarse hacia abajo.";
 "NoSubbar" = "Ocultar subbarra";
 "NoSubbarDesc" = "Oculta la subbarra (Todo, Novedades para ti, En directo, etc.) debajo de la barra de navegación.";
+"NoSubsBar" = "Ocultar barra de suscripciones";
+"NoSubsBarDesc" = "Oculta la barra con los canales a los que estás suscrito y las etiquetas debajo de ella en la pestaña Suscripciones.";
 "LogoImage" = "Imagen de Logo";
 "LogoImageDesc" = "Reemplaza el logo de YouTube por el seleccionado en la barra de navegación.";
 "NoLogo" = "Eliminar logo";
@@ -116,6 +118,8 @@
 "RemoveLiveVidsDesc" = "Elimina las transmisiones en vivo de la pestaña de inicio.";
 "RemoveUpcomingLives" = "Remove upcoming streams";
 "RemoveUpcomingLivesDesc" = "Removes scheduled stream announcements from the feed.";
+"RemovePastLives" = "Eliminar transmisiones finalizadas";
+"RemovePastLivesDesc" = "Elimina las grabaciones de transmisiones en vivo finalizadas de las pestañas Inicio y Suscripciones.";
 "RemoveHorizontalFeeds" = "Eliminar feeds horizontales";
 "RemoveHorizontalFeedsDesc" = "Elimina todos los feeds horizontales (Noticias, Continuar viendo, Colección de publicaciones, etc.) de la pestaña de inicio.";
 "RemoveMoreTopics" = "Eliminar \"Más temas\"";
@@ -170,7 +174,7 @@
 "Player.ButtonsFirstRow" = "First row buttons";
 "Player.ButtonsSecondRow" = "Second row buttons";
 "LoopButton" = "Loop button";
-"LoopButtonDesc" = "Displays a button that loops the current video. YouTube drops the loop on every new video, so the mode is set again each time.";
+"LoopButtonDesc" = "Displays a button that loops the current video.";
 "FullscreenButton" = "Fullscreen to the right";
 "FullscreenButtonDesc" = "Adds a button that opens fullscreen rotated the other way than the YouTube one, even with rotation lock on.";
 "PiPButton" = "Picture in Picture button";
@@ -540,6 +544,8 @@
 "Interface" = "Interfaz";
 "LiquidGlass" = "Liquid Glass";
 "LiquidGlassDesc" = "Adapts some elements to Liquid Glass.";
+"NativeTabBar" = "Barra de pestañas nativa";
+"StickyTabBar" = "Barra de pestañas fija";
 "OledTheme" = "Tema OLED";
 "OledThemeDesc" = "Convierte todos los colores oscuros en negro";
 "OledKeyboard" = "Teclado OLED";
@@ -558,6 +564,8 @@
 "OldYTUIDesc" = "Falsea la versión de YouTube para que devuelva la interfaz antigua";
 "DisableRTL" = "Desactivar el formato RTL";
 "DisableRTLDesc" = "Muestra forzosamente el texto en formato de izquierda a derecha (LTR) para los idiomas que se muestran inicialmente en formato de derecha a izquierda (RTL).";
+
+"AppIcon" = "Icono de la app";
 
 "StartupAnimation" = "Animación de inicio";
 "StartupAnimationDesc" = "Muestra la animación de carga de inicio de YouTube";
@@ -792,6 +800,7 @@
 "SleepTimer.Dismiss" = "Descartar";
 
 "SleepTimer.EndOfVideo" = "Fin del vídeo";
+"SleepTimer.EndAfter" = "Finaliza después de...";
 "SleepTimer.EndAt" = "Finaliza en...";
 "SleepTimer.SelectTime" = "Seleccionar tiempo";
 "SleepTimer.SelectChapter" = "Select chapter";
@@ -848,6 +857,9 @@
 "ClearCacheAtStart" = "Borrar caché al iniciar";
 "ClearCacheAtStartDesc" = "Borra automáticamente la caché al iniciar la aplicación.";
 "ClearCache" = "Borrar caché";
+
+"ShareDeviceInfo" = "Compartir información del dispositivo";
+"ShareDeviceInfoDesc" = "Un archivo con las versiones, los ajustes del tweak y las bibliotecas cargadas. No incluye datos de la cuenta, contraseñas ni listas de canales.\n\nRegistros de fallos del sistema: Ajustes → Privacidad y seguridad → Análisis y mejoras → Datos de análisis.";
 
 "NoDonationReminder" = "Desactivar recordatorio de donación";
 "NoDonationReminderDesc" = "Desactiva el recordatorio de donación que se muestra raramente.";
