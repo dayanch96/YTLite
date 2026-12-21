@@ -121,7 +121,7 @@
 "RemovePastLives" = "Ẩn video phát trực tiếp đã kết thúc";
 "RemovePastLivesDesc" = "Ẩn bản ghi của các buổi phát trực tiếp đã kết thúc khỏi tab Trang chủ và Đăng ký.";
 "RemoveHorizontalFeeds" = "Ẩn nội dung được bố trí ngang";
-"RemoveHorizontalFeedsDesc" = "Ẩn phần nội dung được bố trí theo chiều ngang khỏi tab Trang chủ (Tin tức hàng đầu, Tiếp tục xem, v.v.).";
+"RemoveHorizontalFeedsDesc" = "Ẩn phần nội dung được bố trí theo chiều ngang khỏi tab Trang chủ và Đăng ký (Tin tức hàng đầu, Tiếp tục xem, v.v.).";
 "RemoveMoreTopics" = "Ẩn chủ đề khác";
 "RemoveMoreTopicsDesc" = "Ẩn mục \"Khám phá các chủ đề khác\" khỏi trang xem.";
 "RemovePlayables" = "Ẩn trò chơi";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "Ẩn nút tìm kiếm nội dung ở cạnh trên.";
 "HideShortsMute" = "Hide Mute button";
 "HideShortsMuteDesc" = "Hides the sound toggle from the Shorts top bar.";
+"HideShortsAsk" = "Ẩn nút Hỏi";
+"HideShortsAskDesc" = "Ẩn nút Hỏi khỏi thanh trên cùng của Shorts.";
 "HideShortsMore" = "Ẩn nút Thêm (⋮)";
 "HideShortsMoreDesc" = "Ẩn nút mở menu tùy chọn bổ sung ở cạnh trên. Bạn vẫn có thể truy cập menu này bằng cách nhấn giữ vào màn hình.";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "Lịch sử";
 "FEpost_home" = "Bài đăng";
 "VLWL" = "Xem sau";
+"VLWL.Short" = "Xem sau";
 "FEhype_leaderboard" = "Khuấy động";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "Âm nhạc";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "Trực tiếp";

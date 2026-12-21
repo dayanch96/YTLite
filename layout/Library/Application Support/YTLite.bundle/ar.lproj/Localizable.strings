@@ -121,7 +121,7 @@
 "RemovePastLives" = "حذف تسجيلات البث";
 "RemovePastLivesDesc" = "يحذف تسجيلات البث المباشر المنتهي من علامتي تبويب الصفحة الرئيسية والاشتراكات.";
 "RemoveHorizontalFeeds" = "حذف أقسام المحتوى الأفقية";
-"RemoveHorizontalFeedsDesc" = "يحذف أقسام المحتوى الأفقية (الأخبار، متابعة المشاهدة، مجموعات المنشورات وغيرها) من علامة تبويب الصفحة الرئيسية.";
+"RemoveHorizontalFeedsDesc" = "يحذف أقسام المحتوى الأفقية (الأخبار، متابعة المشاهدة، مجموعات المنشورات وغيرها) من علامتي تبويب الصفحة الرئيسية والاشتراكات.";
 "RemoveMoreTopics" = "حذف \"المزيد من المواضيع\"";
 "RemoveMoreTopicsDesc" = "يحذف \"المزيد من المواضيع\" من موجز المحتوى.";
 "RemovePlayables" = "حذف الألعاب المصغرة";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "يخفي زر البحث من عناصر التحكم في Shorts.";
 "HideShortsMute" = "إخفاء زر كتم الصوت";
 "HideShortsMuteDesc" = "يخفي مفتاح الصوت من الشريط العلوي في Shorts.";
+"HideShortsAsk" = "إخفاء زر \"اسأل\"";
+"HideShortsAskDesc" = "يخفي زر \"اسأل\" من الشريط العلوي في Shorts.";
 "HideShortsMore" = "إخفاء زر المزيد (⋮)";
 "HideShortsMoreDesc" = "يخفي زر المزيد (⋮) من عناصر التحكم في Shorts. يمكنك أيضًا فتحه بالضغط المطول على الشاشة.";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "السجل";
 "FEpost_home" = "المنشورات";
 "VLWL" = "المشاهدة لاحقًا";
+"VLWL.Short" = "لاحقًا";
 "FEhype_leaderboard" = "Hype";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "الموسيقى";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "مباشر";

@@ -121,7 +121,7 @@
 "RemovePastLives" = "Убрать записи трансляций";
 "RemovePastLivesDesc" = "Удаляет записи завершённых трансляций из вкладок «Главная» и «Подписки».";
 "RemoveHorizontalFeeds" = "Убрать горизонтальные ленты";
-"RemoveHorizontalFeedsDesc" = "Удаляет все горизонтальные ленты по типу «Новости», «Продолжить просмотр», «Коллекция постов» с «Главной» вкладки.";
+"RemoveHorizontalFeedsDesc" = "Удаляет все горизонтальные ленты по типу «Новости», «Продолжить просмотр», «Коллекция постов» с вкладок «Главная» и «Подписки».";
 "RemoveMoreTopics" = "Убрать «Еще темы»";
 "RemoveMoreTopicsDesc" = "Убирает раздел «Еще темы» с ленты.";
 "RemovePlayables" = "Убрать мини-игры";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "Скрывает кнопку поиска с плеера Shorts.";
 "HideShortsMute" = "Скрыть кнопку «Звук»";
 "HideShortsMuteDesc" = "Скрывает переключатель звука с верхней панели Shorts.";
+"HideShortsAsk" = "Скрыть кнопку «Задавайте вопросы»";
+"HideShortsAskDesc" = "Скрывает кнопку «Задавайте вопросы» с верхней панели Shorts.";
 "HideShortsMore" = "Скрыть кнопку «⋮»";
 "HideShortsMoreDesc" = "Скрывает кнопку «Еще» (⋮) с плеера Shorts. Данное меню также доступно долгим нажатием по экрану.";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "История";
 "FEpost_home" = "Посты";
 "VLWL" = "Смотреть позже";
+"VLWL.Short" = "Позже";
 "FEhype_leaderboard" = "Хайп";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "Музыка";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "Трансляции";

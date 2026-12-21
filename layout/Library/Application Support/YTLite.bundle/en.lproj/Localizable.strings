@@ -121,7 +121,7 @@
 "RemovePastLives" = "Remove past streams";
 "RemovePastLivesDesc" = "Removes recordings of finished live streams from the Home and Subscriptions tabs.";
 "RemoveHorizontalFeeds" = "Remove horizontal feeds";
-"RemoveHorizontalFeedsDesc" = "Removes all horizontal feeds (News, Continue Watching, Posts collection, etc.) from the Home tab.";
+"RemoveHorizontalFeedsDesc" = "Removes all horizontal feeds (News, Continue Watching, Posts collection, etc.) from the Home and Subscriptions tabs.";
 "RemoveMoreTopics" = "Remove \"More topics\"";
 "RemoveMoreTopicsDesc" = "Removes \"More topics\" from the feed.";
 "RemovePlayables" = "Remove playables";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "Hides Search button from the Shorts overlay.";
 "HideShortsMute" = "Hide Mute button";
 "HideShortsMuteDesc" = "Hides the sound toggle from the Shorts top bar.";
+"HideShortsAsk" = "Hide Ask button";
+"HideShortsAskDesc" = "Hides Ask button from the Shorts top bar.";
 "HideShortsMore" = "Hide More (⋮) button";
 "HideShortsMoreDesc" = "Hides More (⋮) button from the Shorts overlay. It's also accessible by long-pressing the screen.";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "History";
 "FEpost_home" = "Posts";
 "VLWL" = "Watch Later";
+"VLWL.Short" = "Later";
 "FEhype_leaderboard" = "Hype";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "Music";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "Live";

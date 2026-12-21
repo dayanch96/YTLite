@@ -121,7 +121,7 @@
 "RemovePastLives" = "Usuń zakończone transmisje";
 "RemovePastLivesDesc" = "Usuwa nagrania zakończonych transmisji na żywo z zakładek Główna i Subskrypcje.";
 "RemoveHorizontalFeeds" = "Usuń poziome kanały";
-"RemoveHorizontalFeedsDesc" = "Usuwa wszystkie poziome kanały (Wiadomości, Kontynuuj oglądanie, Kolekcja postów itp.) z zakładki Główna.";
+"RemoveHorizontalFeedsDesc" = "Usuwa wszystkie poziome kanały (Wiadomości, Kontynuuj oglądanie, Kolekcja postów itp.) z zakładek Główna i Subskrypcje.";
 "RemoveMoreTopics" = "Usuń \"Więcej tematów\"";
 "RemoveMoreTopicsDesc" = "Usuwa \"Więcej tematów\" z kanału.";
 "RemovePlayables" = "Usuń gry";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "Ukrywa przycisk Szukaj z nakładki Shorts.";
 "HideShortsMute" = "Ukryj przycisk wyciszenia";
 "HideShortsMuteDesc" = "Ukrywa przełącznik dźwięku na górnym pasku Shorts.";
+"HideShortsAsk" = "Ukryj przycisk Zapytaj";
+"HideShortsAskDesc" = "Ukrywa przycisk Zapytaj na górnym pasku Shorts.";
 "HideShortsMore" = "Ukryj przycisk Więcej (⋮)";
 "HideShortsMoreDesc" = "Ukrywa przycisk Więcej (⋮) z nakładki Shorts. Jest on również dostępny poprzez długie naciśnięcie ekranu.";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "Historia";
 "FEpost_home" = "Posty";
 "VLWL" = "Do obejrzenia";
+"VLWL.Short" = "Później";
 "FEhype_leaderboard" = "Hype";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "Muzyka";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "Na żywo";

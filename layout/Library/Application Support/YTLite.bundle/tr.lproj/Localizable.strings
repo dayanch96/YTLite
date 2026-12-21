@@ -121,7 +121,7 @@
 "RemovePastLives" = "Geçmiş canlı yayınları kaldır";
 "RemovePastLivesDesc" = "Ana sayfa ve Abonelikler sekmelerinden sona ermiş canlı yayınların kayıtlarını kaldırır.";
 "RemoveHorizontalFeeds" = "Yatay akışları kaldır";
-"RemoveHorizontalFeedsDesc" = "Ana sekmesinden tüm yatay akışları (Haberler, İzlemeye Devam Et, Gönderi koleksiyonu, vb.) kaldırır.";
+"RemoveHorizontalFeedsDesc" = "Ana Sayfa ve Abonelikler sekmelerinden tüm yatay akışları (Haberler, İzlemeye Devam Et, Gönderi koleksiyonu, vb.) kaldırır.";
 "RemoveMoreTopics" = "\"Daha fazla konu\"yu kaldır";
 "RemoveMoreTopicsDesc" = "Akıştan \"Daha fazla konu\"yu kaldırır.";
 "RemovePlayables" = "Mini oyunları kaldır";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "Shorts üst bilgisinde arama düğmesini gizler.";
 "HideShortsMute" = "Sessiz düğmesini gizle";
 "HideShortsMuteDesc" = "Shorts üst çubuğundaki ses açma/kapama düğmesini gizler.";
+"HideShortsAsk" = "Sor düğmesini gizle";
+"HideShortsAskDesc" = "Shorts üst çubuğundaki Sor düğmesini gizler.";
 "HideShortsMore" = "Daha fazla (⋮) düğmesini gizle";
 "HideShortsMoreDesc" = "Shorts üst bilgisinde Daha fazla (⋮) düğmesini gizler. Ekrana uzun süre basarak erişilebilir.";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "Geçmiş";
 "FEpost_home" = "Gönderiler";
 "VLWL" = "Sonra izle";
+"VLWL.Short" = "Sonra";
 "FEhype_leaderboard" = "Hype";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "Müzik";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "Canlı";

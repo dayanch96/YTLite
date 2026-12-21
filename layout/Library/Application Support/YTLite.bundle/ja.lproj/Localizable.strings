@@ -121,7 +121,7 @@
 "RemovePastLives" = "過去のライブ配信を削除";
 "RemovePastLivesDesc" = "[ホーム] タブと [登録チャンネル] タブから、終了したライブ配信のアーカイブを削除します。";
 "RemoveHorizontalFeeds" = "おすすめ欄を削除";
-"RemoveHorizontalFeedsDesc" = "ホームタブからおすすめ欄(もう一度見る、もう一度聴くなど)を削除します。";
+"RemoveHorizontalFeedsDesc" = "ホームタブと登録チャンネルタブからおすすめ欄(もう一度見る、もう一度聴くなど)を削除します。";
 "RemoveMoreTopics" = "その他のトピックを削除";
 "RemoveMoreTopicsDesc" = "フィードから「その他のトピック」を削除します。";
 "RemovePlayables" = "Playablesを削除";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "ショートのプレーヤー上から検索ボタンを非表示にします。";
 "HideShortsMute" = "Hide Mute button";
 "HideShortsMuteDesc" = "Hides the sound toggle from the Shorts top bar.";
+"HideShortsAsk" = "質問ボタンを非表示";
+"HideShortsAskDesc" = "ショート上部バーの質問ボタンを非表示にします。";
 "HideShortsMore" = "その他( ⋮ )ボタンを非表示";
 "HideShortsMoreDesc" = "ショートのプレーヤー上からその他( ⋮ )ボタンを非表示にします。画面を長押しでもアクセスも可能です。";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "履歴";
 "FEpost_home" = "投稿";
 "VLWL" = "後で見る";
+"VLWL.Short" = "後で";
 "FEhype_leaderboard" = "Hype";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "Music";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "Live";

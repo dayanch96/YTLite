@@ -121,7 +121,7 @@
 "RemovePastLives" = "지난 스트리밍 제거";
 "RemovePastLivesDesc" = "홈 탭과 구독 탭에서 종료된 실시간 스트리밍의 녹화 영상을 제거합니다.";
 "RemoveHorizontalFeeds" = "가로 스크롤 피드 제거";
-"RemoveHorizontalFeedsDesc" = "홈 탭에서 모든 가로 스크롤 섹션(뉴스, 최근에 본 동영상, 게시물 모음 등)을 제거합니다.";
+"RemoveHorizontalFeedsDesc" = "홈 탭과 구독 탭에서 모든 가로 스크롤 섹션(뉴스, 최근에 본 동영상, 게시물 모음 등)을 제거합니다.";
 "RemoveMoreTopics" = "\"추가 주제\" 제거";
 "RemoveMoreTopicsDesc" = "피드에서 \"추가 주제\" 카드를 제거합니다.";
 "RemovePlayables" = "Playables(미니 게임) 제거";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "Shorts 오버레이에서 검색 버튼을 숨깁니다.";
 "HideShortsMute" = "음소거 버튼 숨기기";
 "HideShortsMuteDesc" = "Shorts 상단 바의 소리 토글 버튼을 숨깁니다.";
+"HideShortsAsk" = "질문하기 버튼 숨기기";
+"HideShortsAskDesc" = "Shorts 상단 바의 질문하기(AI) 버튼을 숨깁니다.";
 "HideShortsMore" = "더보기 (⋮) 버튼 숨기기";
 "HideShortsMoreDesc" = "Shorts 오버레이의 더보기(⋮) 버튼을 숨깁니다. 화면을 길게 눌러도 메뉴를 열 수 있습니다.";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "시청 기록";
 "FEpost_home" = "게시물";
 "VLWL" = "나중에 볼 동영상";
+"VLWL.Short" = "나중에";
 "FEhype_leaderboard" = "Hype";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "음악";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "실시간";

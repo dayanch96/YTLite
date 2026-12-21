@@ -148,6 +148,8 @@ jobs:
               info = plistlib.load(f)
           info.pop('UIDesignRequiresCompatibility', None)
           info['NSFaceIDUsageDescription'] = 'Face ID is required to authenticate.'
+          if 'CFBundleIcons~ipad' in info:
+              info['CFBundleIcons~ipad'].setdefault('CFBundleAlternateIcons', info.get('CFBundleIcons', {}).get('CFBundleAlternateIcons', {}))
           with open(path, 'wb') as f:
               plistlib.dump(info, f, fmt=plistlib.FMT_BINARY)
           EOF

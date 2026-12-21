@@ -107,9 +107,9 @@ Review by [@qbap](https://github.com/qbap) on ONE Jailbreak: https://onejailbrea
 
 ## Supported YouTube Version
 <ul>
-   <li><strong>Latest confirmed:</strong> <em>21.43.5</em></li>
-   <li><strong>Date tested:</strong> <em>Nov 03, 2026</em></li>
-   <li><strong>YouTube Plus:</strong> <em>6.0</em></li>
+   <li><strong>Latest confirmed:</strong> <em>21.50.4</em></li>
+   <li><strong>Date tested:</strong> <em>Dec 21, 2026</em></li>
+   <li><strong>YouTube Plus:</strong> <em>6.0.3</em></li>
 </ul>
 
 ## Tweak Integration Details

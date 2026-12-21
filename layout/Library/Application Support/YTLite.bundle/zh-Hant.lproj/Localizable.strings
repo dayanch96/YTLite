@@ -121,7 +121,7 @@
 "RemovePastLives" = "移除直播重播";
 "RemovePastLivesDesc" = "從「首頁」和「訂閱內容」標籤中移除已結束直播的重播影片";
 "RemoveHorizontalFeeds" = "移除橫向動態";
-"RemoveHorizontalFeedsDesc" = "從首頁移除所有橫向動態（新聞、繼續觀看、貼文合輯…等）";
+"RemoveHorizontalFeedsDesc" = "從首頁和訂閱內容標籤中移除所有橫向動態（新聞、繼續觀看、貼文合輯…等）";
 "RemoveMoreTopics" = "移除\"更多主題\"";
 "RemoveMoreTopicsDesc" = "從首頁動態移除\"更多主題\"";
 "RemovePlayables" = "移除遊戲角落";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "從 Shorts 中隱藏搜尋按鈕";
 "HideShortsMute" = "隱藏靜音按鈕";
 "HideShortsMuteDesc" = "從 Shorts 頂部列隱藏聲音切換按鈕";
+"HideShortsAsk" = "隱藏發問按鈕";
+"HideShortsAskDesc" = "從 Shorts 頂部列隱藏發問按鈕";
 "HideShortsMore" = "隱藏更多 (⋮) 按鈕";
 "HideShortsMoreDesc" = "從 Shorts 中隱藏更多 (⋮) 按鈕，也可以透過長按螢幕來完成";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "觀看記錄";
 "FEpost_home" = "貼文";
 "VLWL" = "稍後觀看";
+"VLWL.Short" = "稍後";
 "FEhype_leaderboard" = "粉絲熱推";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "音樂";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "直播";

@@ -121,7 +121,7 @@
 "RemovePastLives" = "移除直播回放";
 "RemovePastLivesDesc" = "从“首页”和“订阅”标签页中移除已结束直播的回放。";
 "RemoveHorizontalFeeds" = "移除动态提要";
-"RemoveHorizontalFeedsDesc" = "首页中移除所有动态提要（新闻、继续观看、帖子集合等）。";
+"RemoveHorizontalFeedsDesc" = "从首页和订阅标签页中移除所有动态提要（新闻、继续观看、帖子集合等）。";
 "RemoveMoreTopics" = "移除“浏览更多主题”";
 "RemoveMoreTopicsDesc" = "从视频流中移除“浏览更多主题”。";
 "RemovePlayables" = "移除推广游戏";
@@ -372,6 +372,8 @@
 "HideShortsSearchDesc" = "从短视频播放器中隐藏搜索按钮。";
 "HideShortsMute" = "隐藏静音按钮";
 "HideShortsMuteDesc" = "从短视频顶栏隐藏声音开关。";
+"HideShortsAsk" = "隐藏提问按钮";
+"HideShortsAskDesc" = "从短视频顶栏隐藏提问按钮。";
 "HideShortsMore" = "隐藏更多(⋮)按钮";
 "HideShortsMoreDesc" = "从短视频播放器中隐藏更多(⋮)按钮 。也可以通过长按屏幕来访问它。";
 
@@ -425,6 +427,7 @@
 "FEhistory" = "历史";
 "FEpost_home" = "帖子";
 "VLWL" = "稍后观看";
+"VLWL.Short" = "稍后";
 "FEhype_leaderboard" = "热推";
 "UC-9-kyTW8ZkZNDHQJ6FgpwQ" = "音乐";
 "UC4R8DWoMoI7CAwX8_LjQHig" = "直播";
