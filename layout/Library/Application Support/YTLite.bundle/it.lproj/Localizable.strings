@@ -695,7 +695,7 @@
 "sb_poi_highlight" = "Segmento In evidenza";
 "sb_filler" = "Segmento Filler";
 
-"SegmentDetected" = "%@ rilevato";
+"SegmentDetected" = "%@ rilevato.\n%@";
 "SegmentSkipped" = "%@ è stato skippato";
 "SkippedToSegment" = "Skippato a %@";
 "SkipSegment" = "Skip";
@@ -885,7 +885,7 @@
 "Disable" = "Disattiva";
 "Disabled" = "Disattivato";
 "PlaybackSpeed" = "Velocità di riproduzione";
-"SpeedPreserved" = "Velocità mantenuta";
+"SpeedPreserved" = "Velocità mantenuta: %@";
 "ResetSpeed" = "Reset";
 
 "Toast.Brightness" = "Luminosità";

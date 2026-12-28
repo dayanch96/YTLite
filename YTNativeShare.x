@@ -121,6 +121,13 @@ static inline NSString* extractIdWithFormat(GPBUnknownFieldSet *fields, NSIntege
         return %orig;
 
     UIActivityViewController *activityViewController = [[UIActivityViewController alloc]initWithActivityItems:@[shareUrl] applicationActivities:nil];
-    [[%c(YTUIUtils) topViewControllerForPresenting] presentViewController:activityViewController animated:YES completion:^{}];
+    UIViewController *presenter = [%c(YTUIUtils) topViewControllerForPresenting];
+
+    // iPad shows this as a popover and throws an exception without an anchor
+    UIPopoverPresentationController *popover = activityViewController.popoverPresentationController;
+    popover.sourceView = presenter.view;
+    popover.sourceRect = CGRectMake(CGRectGetMidX(presenter.view.bounds), CGRectGetMaxY(presenter.view.bounds), 0, 0);
+
+    [presenter presentViewController:activityViewController animated:YES completion:^{}];
 }
 %end

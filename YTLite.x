@@ -1,22 +1,59 @@
 #import "YTLite.h"
+#import <SystemConfiguration/SystemConfiguration.h>
+#import <netinet/in.h>
 
 static UIImage *YTImageNamed(NSString *imageName) {
     return [UIImage imageNamed:imageName inBundle:[NSBundle mainBundle] compatibleWithTraitCollection:nil];
 }
 
+static void showToast(NSString *message, id responder) {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[%c(YTToastResponderEvent) eventWithMessage:message firstResponder:responder] send];
+    });
+}
+
+static void showSaveResult(BOOL success, NSError *error, id responder) {
+    showToast(success ? LOC(@"Saved") : [NSString stringWithFormat:@"%@: %@", LOC(@"Error"), error.localizedDescription], responder);
+}
+
+// Setup methods run many times on the same view, so the recognizer is added only once
+static void addLongPressOnce(UIView *view, SEL action, NSTimeInterval duration, NSUInteger touches) {
+    NSString *name = NSStringFromSelector(action);
+    for (UIGestureRecognizer *recognizer in view.gestureRecognizers) {
+        if ([recognizer.name isEqualToString:name]) return;
+    }
+
+    UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:view action:action];
+    longPress.name = name;
+    longPress.minimumPressDuration = duration;
+    longPress.numberOfTouchesRequired = touches;
+    [view addGestureRecognizer:longPress];
+}
+
+static BOOL isOnWiFi(void) {
+    struct sockaddr_in address = {.sin_len = sizeof(address), .sin_family = AF_INET};
+    SCNetworkReachabilityRef reachability = SCNetworkReachabilityCreateWithAddress(NULL, (const struct sockaddr *)&address);
+    if (!reachability) return NO;
+
+    SCNetworkReachabilityFlags flags = 0;
+    SCNetworkReachabilityGetFlags(reachability, &flags);
+    CFRelease(reachability);
+    return (flags & kSCNetworkReachabilityFlagsReachable) && !(flags & kSCNetworkReachabilityFlagsIsWWAN);
+}
+
 // YouTube-X (https://github.com/PoomSmart/YouTube-X/)
 // Background Playback
 %hook YTIPlayabilityStatus
-- (BOOL)isPlayableInBackground { return ytlBool(@"backgroundPlayback") ? YES : NO; }
+- (BOOL)isPlayableInBackground { return ytlBool(@"backgroundPlayback") ? YES : %orig; }
 %end
 
 %hook MLVideo
-- (BOOL)playableInBackground { return ytlBool(@"backgroundPlayback") ? YES : NO; }
+- (BOOL)playableInBackground { return ytlBool(@"backgroundPlayback") ? YES : %orig; }
 %end
 
 // Disable Ads
 %hook YTIPlayerResponse
-- (BOOL)isMonetized { return ytlBool(@"noAds") ? NO : YES; }
+- (BOOL)isMonetized { return ytlBool(@"noAds") ? NO : %orig; }
 %end
 
 %hook YTDataUtils
@@ -34,19 +71,23 @@ static UIImage *YTImageNamed(NSString *imageName) {
 
 %hook YTIElementRenderer
 - (NSData *)elementData {
-    if (self.hasCompatibilityOptions && self.compatibilityOptions.hasAdLoggingData && ytlBool(@"noAds")) return nil;
+    BOOL noAds = ytlBool(@"noAds");
+    BOOL hideShorts = ytlBool(@"hideShorts");
+    if (!noAds && !hideShorts) return %orig;
+
+    if (noAds && self.hasCompatibilityOptions && self.compatibilityOptions.hasAdLoggingData) return nil;
 
     NSString *description = [self description];
 
-    NSArray *ads = @[@"brand_promo", @"product_carousel", @"product_engagement_panel", @"product_item", @"text_search_ad", @"text_image_button_layout", @"carousel_headered_layout", @"carousel_footered_layout", @"square_image_layout", @"landscape_image_wide_button_layout", @"feed_ad_metadata"];
-    if (ytlBool(@"noAds") && [ads containsObject:description]) {
-        return [NSData data];
+    if (noAds) {
+        for (NSString *ad in @[@"brand_promo", @"product_carousel", @"product_engagement_panel", @"product_item", @"text_search_ad", @"text_image_button_layout", @"carousel_headered_layout", @"carousel_footered_layout", @"square_image_layout", @"landscape_image_wide_button_layout", @"feed_ad_metadata"]) {
+            if ([description containsString:ad]) return [NSData data];
+        }
     }
 
-    NSArray *shortsToRemove = @[@"shorts_shelf.eml", @"shorts_video_cell.eml", @"6Shorts"];
-    for (NSString *shorts in shortsToRemove) {
-        if (ytlBool(@"hideShorts") && [description containsString:shorts] && ![description containsString:@"history*"]) {
-            return nil;
+    if (hideShorts && ![description containsString:@"history*"]) {
+        for (NSString *shorts in @[@"shorts_shelf.eml", @"shorts_video_cell.eml", @"6Shorts"]) {
+            if ([description containsString:shorts]) return nil;
         }
     }
 
@@ -106,13 +147,13 @@ static UIImage *YTImageNamed(NSString *imageName) {
 // Navbar Stuff
 // Disable Cast
 %hook MDXPlaybackRouteButtonController
-- (BOOL)isPersistentCastIconEnabled { return ytlBool(@"noCast") ? NO : YES; }
+- (BOOL)isPersistentCastIconEnabled { return ytlBool(@"noCast") ? NO : %orig; }
 - (void)updateRouteButton:(id)arg1 { if (!ytlBool(@"noCast")) %orig; }
 - (void)updateAllRouteButtons { if (!ytlBool(@"noCast")) %orig; }
 %end
 
 %hook YTSettings
-- (void)setDisableMDXDeviceDiscovery:(BOOL)arg1 { %orig(ytlBool(@"noCast")); }
+- (void)setDisableMDXDeviceDiscovery:(BOOL)arg1 { ytlBool(@"noCast") ? %orig(YES) : %orig; }
 %end
 
 // Hide Navigation Bar Buttons
@@ -256,7 +297,7 @@ static UIImage *YTImageNamed(NSString *imageName) {
 
 // Disable Fullscreen Actions
 %hook YTFullscreenActionsView
-- (BOOL)enabled { return ytlBool(@"noFullscreenActions") ? NO : YES; }
+- (BOOL)enabled { return ytlBool(@"noFullscreenActions") ? NO : %orig; }
 - (void)setEnabled:(BOOL)arg1 { ytlBool(@"noFullscreenActions") ? %orig(NO) : %orig; }
 %end
 
@@ -370,17 +411,17 @@ static UIImage *YTImageNamed(NSString *imageName) {
 %end
 
 %hook YTSegmentableInlinePlayerBarView
-- (void)setBufferedProgressBarColor:(id)arg1 { if (ytlBool(@"redProgressBar")) %orig([UIColor colorWithRed:0.65 green:0.65 blue:0.65 alpha:0.60]); }
+- (void)setBufferedProgressBarColor:(id)arg1 { ytlBool(@"redProgressBar") ? %orig([UIColor colorWithRed:0.65 green:0.65 blue:0.65 alpha:0.60]) : %orig; }
 %end
 
 // Disable Hints
 %hook YTSettings
-- (BOOL)areHintsDisabled { return ytlBool(@"noHints") ? YES : NO; }
+- (BOOL)areHintsDisabled { return ytlBool(@"noHints") ? YES : %orig; }
 - (void)setHintsDisabled:(BOOL)arg1 { ytlBool(@"noHints") ? %orig(YES) : %orig; }
 %end
 
 %hook YTUserDefaults
-- (BOOL)areHintsDisabled { return ytlBool(@"noHints") ? YES : NO; }
+- (BOOL)areHintsDisabled { return ytlBool(@"noHints") ? YES : %orig; }
 - (void)setHintsDisabled:(BOOL)arg1 { ytlBool(@"noHints") ? %orig(YES) : %orig; }
 %end
 
@@ -465,8 +506,7 @@ void autoSkipShorts(YTPlayerViewController *self, YTSingleVideoController *video
         && [self.view.superview isKindOfClass:NSClassFromString(@"YTWatchView")]) {
         YTMainAppVideoPlayerOverlayViewController *overlayVC = (YTMainAppVideoPlayerOverlayViewController *)self.activeVideoPlayerOverlay;
 
-        NSArray *speedLabels = @[@0.25, @0.5, @0.75, @1.0, @1.25, @1.5, @1.75, @2.0, @3.0, @4.0, @5.0];
-        [overlayVC setPlaybackRate:[speedLabels[ytlInt(@"autoSpeedIndex")] floatValue]];
+        [overlayVC setPlaybackRate:[YTLSpeeds()[ytlInt(@"autoSpeedIndex")] floatValue]];
     }
 }
 
@@ -476,12 +516,13 @@ void autoSkipShorts(YTPlayerViewController *self, YTSingleVideoController *video
         return;
     }
 
-    NetworkStatus status = [[Reachability reachabilityForInternetConnection] currentReachabilityStatus];
-    NSInteger kQualityIndex = status == ReachableViaWiFi ? ytlInt(@"wiFiQualityIndex") : ytlInt(@"cellQualityIndex");
-
     NSString *bestQualityLabel;
+    NSMutableArray <NSString *> *availableLabels = [NSMutableArray array];
     int highestResolution = 0;
     for (MLFormat *format in self.activeVideo.selectableVideoFormats) {
+        if (!format.qualityLabel) continue;
+        [availableLabels addObject:format.qualityLabel];
+
         int reso = format.singleDimensionResolution;
         if (reso > highestResolution) {
             highestResolution = reso;
@@ -489,40 +530,9 @@ void autoSkipShorts(YTPlayerViewController *self, YTSingleVideoController *video
         }
     }
 
-    NSArray *qualityLabels = @[@"Default", bestQualityLabel, @"2160p60", @"2160p", @"1440p60", @"1440p", @"1080p60", @"1080p", @"720p60", @"720p", @"480p", @"360p"];
-    NSString *qualityLabel = qualityLabels[kQualityIndex];
-
-    if (![qualityLabel isEqualToString:bestQualityLabel]) {
-        BOOL exactMatch = NO;
-        NSString *closestQualityLabel = qualityLabel;
-
-        for (MLFormat *format in self.activeVideo.selectableVideoFormats) {
-            if ([format.qualityLabel isEqualToString:qualityLabel]) {
-                exactMatch = YES;
-                break;
-            }
-        }
-
-        if (!exactMatch) {
-            NSInteger bestQualityDifference = NSIntegerMax;
-
-            for (MLFormat *format in self.activeVideo.selectableVideoFormats) {
-                NSArray *formatСomponents = [format.qualityLabel componentsSeparatedByString:@"p"];
-                NSArray *targetComponents = [qualityLabel componentsSeparatedByString:@"p"];
-                if (formatСomponents.count == 2) {
-                    NSInteger formatQuality = [formatСomponents.firstObject integerValue];
-                    NSInteger targetQuality = [targetComponents.firstObject integerValue];
-                    NSInteger difference = labs(formatQuality - targetQuality);
-                    if (difference < bestQualityDifference) {
-                        bestQualityDifference = difference;
-                        closestQualityLabel = format.qualityLabel;
-                    }
-                }
-            }
-
-            qualityLabel = closestQualityLabel;
-        }
-    }
+    NSInteger qualityIndex = isOnWiFi() ? ytlInt(@"wiFiQualityIndex") : ytlInt(@"cellQualityIndex");
+    NSString *qualityLabel = YTLQualityLabel(qualityIndex, bestQualityLabel, availableLabels);
+    if (!qualityLabel) return;
 
     MLQuickMenuVideoQualitySettingFormatConstraint *fc = [[%c(MLQuickMenuVideoQualitySettingFormatConstraint) alloc] init];
     if ([fc respondsToSelector:@selector(initWithVideoQualitySetting:formatSelectionReason:qualityLabel:)]) {
@@ -561,7 +571,7 @@ void autoSkipShorts(YTPlayerViewController *self, YTSingleVideoController *video
 
 // Exit Fullscreen on Finish
 %hook YTWatchFlowController
-- (BOOL)shouldExitFullScreenOnFinish { return ytlBool(@"exitFullscreen") ? YES : NO; }
+- (BOOL)shouldExitFullScreenOnFinish { return ytlBool(@"exitFullscreen") ? YES : %orig; }
 %end
 
 %hook YTMainAppVideoPlayerOverlayViewController
@@ -726,30 +736,30 @@ static BOOL findCell(ASNodeController *nodeController, NSArray <NSString *> *ide
 
 // Shorts Progress Bar (https://github.com/PoomSmart/YTShortsProgress)
 %hook YTReelPlayerViewController
-- (BOOL)shouldEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : NO; }
-- (BOOL)shouldAlwaysEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : NO; }
-- (BOOL)shouldEnablePlayerBarOnlyOnPause { return ytlBool(@"shortsProgress") ? NO : YES; }
+- (BOOL)shouldEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : %orig; }
+- (BOOL)shouldAlwaysEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : %orig; }
+- (BOOL)shouldEnablePlayerBarOnlyOnPause { return ytlBool(@"shortsProgress") ? NO : %orig; }
 %end
 
 %hook YTReelPlayerViewControllerSub
-- (BOOL)shouldEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : NO; }
-- (BOOL)shouldAlwaysEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : NO; }
-- (BOOL)shouldEnablePlayerBarOnlyOnPause { return ytlBool(@"shortsProgress") ? NO : YES; }
+- (BOOL)shouldEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : %orig; }
+- (BOOL)shouldAlwaysEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : %orig; }
+- (BOOL)shouldEnablePlayerBarOnlyOnPause { return ytlBool(@"shortsProgress") ? NO : %orig; }
 %end
 
 %hook YTShortsPlayerViewController
-- (BOOL)shouldAlwaysEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : NO; }
-- (BOOL)shouldEnablePlayerBarOnlyOnPause { return ytlBool(@"shortsProgress") ? NO : YES; }
+- (BOOL)shouldAlwaysEnablePlayerBar { return ytlBool(@"shortsProgress") ? YES : %orig; }
+- (BOOL)shouldEnablePlayerBarOnlyOnPause { return ytlBool(@"shortsProgress") ? NO : %orig; }
 %end
 
 %hook YTColdConfig
-- (BOOL)iosEnableVideoPlayerScrubber { return ytlBool(@"shortsProgress") ? YES : NO; }
-- (BOOL)mobileShortsTabInlined { return ytlBool(@"shortsProgress") ? YES : NO; }
-- (BOOL)iosUseSystemVolumeControlInFullscreen { return ytlBool(@"stockVolumeHUD") ? YES : NO; }
+- (BOOL)iosEnableVideoPlayerScrubber { return ytlBool(@"shortsProgress") ? YES : %orig; }
+- (BOOL)mobileShortsTabInlined { return ytlBool(@"shortsProgress") ? YES : %orig; }
+- (BOOL)iosUseSystemVolumeControlInFullscreen { return ytlBool(@"stockVolumeHUD") ? YES : %orig; }
 %end
 
 %hook YTHotConfig
-- (BOOL)enablePlayerBarForVerticalVideoWhenControlsHiddenInFullscreen { return ytlBool(@"shortsProgress") ? YES : NO; }
+- (BOOL)enablePlayerBarForVerticalVideoWhenControlsHiddenInFullscreen { return ytlBool(@"shortsProgress") ? YES : %orig; }
 %end
 
 // Dont Startup Shorts
@@ -838,11 +848,7 @@ static BOOL isOverlayShown = YES;
     self.playbackOverlay.alpha = isOverlayShown;
 
     if (ytlBool(@"shortsOnlyMode")) {
-        UILongPressGestureRecognizer *longPressGesture = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(turnShortsOnlyModeOff:)];
-        longPressGesture.numberOfTouchesRequired = 2;
-        longPressGesture.minimumPressDuration = 0.5;
-
-        [self addGestureRecognizer:longPressGesture];
+        addLongPressOnce(self, @selector(turnShortsOnlyModeOff:), 0.5, 2);
     }
 }
 
@@ -860,42 +866,54 @@ static BOOL isOverlayShown = YES;
 }
 %end
 
+static NSURL *newCoverURL(NSURL *originalURL) {
+    NSDictionary <NSString *, NSString *> *hostsToReplace = @{
+        @"yt3.ggpht.com": @"yt4.ggpht.com",
+        @"yt3.googleusercontent.com": @"yt4.googleusercontent.com",
+    };
+
+    NSString *const replacement = hostsToReplace[originalURL.host];
+    if (ytlBool(@"fixAlbums") && replacement) {
+        NSURLComponents *components = [NSURLComponents componentsWithURL:originalURL resolvingAgainstBaseURL:NO];
+        components.host = replacement;
+        return components.URL;
+    }
+    return originalURL;
+}
+
 static void downloadImageFromURL(UIResponder *responder, NSURL *URL, BOOL download) {
-    NSString *URLString = URL.absoluteString;
+    NSString *URLString = newCoverURL(URL).absoluteString;
 
-    if (ytlBool(@"fixAlbums") && [URLString hasPrefix:@"https://yt3."]) {
-        URLString = [URLString stringByReplacingOccurrencesOfString:@"https://yt3." withString:@"https://yt4."];
+    NSRange croppedURL = [URLString rangeOfString:@"c-fcrop"];
+    if (croppedURL.location != NSNotFound) {
+        URLString = [[URLString substringToIndex:croppedURL.location] stringByAppendingString:@"nd-v1"];
     }
 
-    NSURL *downloadURL = nil;
-    if ([URLString containsString:@"c-fcrop"]) {
-        NSRange croppedURL = [URLString rangeOfString:@"c-fcrop"];
-        if (croppedURL.location != NSNotFound) {
-            NSString *newURL = [URLString stringByReplacingOccurrencesOfString:[URLString substringFromIndex:croppedURL.location] withString:@"nd-v1"];
-            downloadURL = [NSURL URLWithString:newURL];
-        }
-    } else {
-        downloadURL = URL;
-    }
-
-    NSURLSession *session = [NSURLSession sharedSession];
-    [[session dataTaskWithURL:downloadURL completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
-        if (data) {
-            if (download) {
-                [[PHPhotoLibrary sharedPhotoLibrary] performChanges:^{
-                    PHAssetCreationRequest *request = [PHAssetCreationRequest creationRequestForAsset];
-                    [request addResourceWithType:PHAssetResourceTypePhoto data:data options:nil];
-                } completionHandler:^(BOOL success, NSError *error) {
-                    [[%c(YTToastResponderEvent) eventWithMessage:success ? LOC(@"Saved") : [NSString stringWithFormat:LOC(@"%@: %@"), LOC(@"Error"), error.localizedDescription] firstResponder:responder] send];
-                }];
-            } else {
-                [UIPasteboard generalPasteboard].image = [UIImage imageWithData:data];
-                [[%c(YTToastResponderEvent) eventWithMessage:LOC(@"Copied") firstResponder:responder] send];
-            }
+    [[[NSURLSession sharedSession] dataTaskWithURL:[NSURL URLWithString:URLString] completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+        UIImage *image = data ? [UIImage imageWithData:data] : nil;
+        if (!image) {
+            showToast(error ? [NSString stringWithFormat:@"%@: %@", LOC(@"Error"), error.localizedDescription] : LOC(@"Error"), responder);
+        } else if (download) {
+            [[PHPhotoLibrary sharedPhotoLibrary] performChanges:^{
+                PHAssetCreationRequest *request = [PHAssetCreationRequest creationRequestForAsset];
+                [request addResourceWithType:PHAssetResourceTypePhoto data:data options:nil];
+            } completionHandler:^(BOOL success, NSError *error) {
+                showSaveResult(success, error, responder);
+            }];
         } else {
-            [[%c(YTToastResponderEvent) eventWithMessage:[NSString stringWithFormat:LOC(@"%@: %@"), LOC(@"Error"), error.localizedDescription] firstResponder:responder] send];
+            [UIPasteboard generalPasteboard].image = image;
+            showToast(LOC(@"Copied"), responder);
         }
     }] resume];
+}
+
+static void saveImage(UIImage *image, UIResponder *responder) {
+    [[PHPhotoLibrary sharedPhotoLibrary] performChanges:^{
+        PHAssetCreationRequest *request = [PHAssetCreationRequest creationRequestForAssetFromImage:image];
+        request.creationDate = [NSDate date];
+    } completionHandler:^(BOOL success, NSError *error) {
+        showSaveResult(success, error, responder);
+    }];
 }
 
 static void genImageFromLayer(CALayer *layer, UIColor *backgroundColor, void (^completionHandler)(UIImage *)) {
@@ -965,7 +983,7 @@ static void genImageFromLayer(CALayer *layer, UIColor *backgroundColor, void (^c
 
 %hook YTImageZoomNode
 - (BOOL)gestureRecognizer:(id)arg1 shouldRecognizeSimultaneouslyWithGestureRecognizer:(id)arg2 {
-    BOOL isImageLoaded = [self valueForKey:@"_didLoadImage"];
+    BOOL isImageLoaded = [[self valueForKey:@"_didLoadImage"] boolValue];
     if (ytlBool(@"postManager") && isImageLoaded) {
         ASDisplayNode *displayNode = (ASDisplayNode *)self;
         ASNetworkImageNode *imageNode = (ASNetworkImageNode *)self;
@@ -998,9 +1016,7 @@ static void genImageFromLayer(CALayer *layer, UIColor *backgroundColor, void (^c
         SEL selector = NSSelectorFromString(gestureInfo[@"selector"]);
 
         if ([gestureInfo[@"key"] boolValue] && [[self description] containsString:gestureInfo[@"text"]]) {
-            UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:selector];
-            longPress.minimumPressDuration = 0.3;
-            [self addGestureRecognizer:longPress];
+            addLongPressOnce(self, selector, 0.3, 1);
             break;
         }
     }
@@ -1020,23 +1036,18 @@ static void genImageFromLayer(CALayer *layer, UIColor *backgroundColor, void (^c
                     NSString *newURLString = [URLString stringByReplacingCharactersInRange:NSMakeRange(sizeRange.location + 2, dashRange.location - sizeRange.location - 2) withString:@"1024"];
                     NSURL *PFPURL = [NSURL URLWithString:newURLString];
 
-                    UIImage *image = [UIImage imageWithData:[NSData dataWithContentsOfURL:PFPURL]];
-                    if (image) {
-                        YTDefaultSheetController *sheetController = [%c(YTDefaultSheetController) sheetControllerWithParentResponder:nil];
-    
-                        [sheetController addAction:[%c(YTActionSheetAction) actionWithTitle:LOC(@"SaveProfilePicture") iconImage:YTImageNamed(@"yt_outline_image_24pt") style:0 handler:^ {
-                            UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil);
+                    UIViewController *viewController = self.keepalive_node.closestViewController;
+                    YTDefaultSheetController *sheetController = [%c(YTDefaultSheetController) sheetControllerWithParentResponder:nil];
 
-                            [[%c(YTToastResponderEvent) eventWithMessage:LOC(@"Saved") firstResponder:self.keepalive_node.closestViewController] send];
-                        }]];
+                    [sheetController addAction:[%c(YTActionSheetAction) actionWithTitle:LOC(@"SaveProfilePicture") iconImage:YTImageNamed(@"yt_outline_image_24pt") style:0 handler:^ {
+                        downloadImageFromURL(viewController, PFPURL, YES);
+                    }]];
 
-                        [sheetController addAction:[%c(YTActionSheetAction) actionWithTitle:LOC(@"CopyProfilePicture") iconImage:YTImageNamed(@"yt_outline_library_image_24pt") style:0 handler:^ {
-                            [UIPasteboard generalPasteboard].image = image;
-                            [[%c(YTToastResponderEvent) eventWithMessage:LOC(@"Copied") firstResponder:self.keepalive_node.closestViewController] send];
-                        }]];
+                    [sheetController addAction:[%c(YTActionSheetAction) actionWithTitle:LOC(@"CopyProfilePicture") iconImage:YTImageNamed(@"yt_outline_library_image_24pt") style:0 handler:^ {
+                        downloadImageFromURL(viewController, PFPURL, NO);
+                    }]];
 
-                        [sheetController presentFromViewController:self.keepalive_node.closestViewController animated:YES completion:nil];
-                    }
+                    [sheetController presentFromViewController:viewController animated:YES completion:nil];
                 }
             }
         }
@@ -1074,13 +1085,7 @@ static void genImageFromLayer(CALayer *layer, UIColor *backgroundColor, void (^c
 
         [sheetController addAction:[%c(YTActionSheetAction) actionWithTitle:LOC(@"SavePostAsImage") titleColor:[UIColor colorWithRed:0.75 green:0.50 blue:0.90 alpha:1.0] iconImage:YTImageNamed(@"yt_outline_image_24pt") iconColor:[UIColor colorWithRed:0.75 green:0.50 blue:0.90 alpha:1.0] disableAutomaticButtonColor:YES accessibilityIdentifier:nil handler:^ {
             genImageFromLayer(layer, backgroundColor, ^(UIImage *image) {
-                [[PHPhotoLibrary sharedPhotoLibrary] performChanges:^{
-                    PHAssetCreationRequest *request = [PHAssetCreationRequest creationRequestForAssetFromImage:image];
-                    request.creationDate = [NSDate date];
-                } completionHandler:^(BOOL success, NSError *error) {
-                    NSString *message = success ? LOC(@"Saved") : [NSString stringWithFormat:LOC(@"%@: %@"), LOC(@"Error"), error.localizedDescription];
-                    [[%c(YTToastResponderEvent) eventWithMessage:message firstResponder:containerNode.closestViewController] send];
-                }];
+                saveImage(image, containerNode.closestViewController);
             });
         }]];
 
@@ -1115,13 +1120,7 @@ static void genImageFromLayer(CALayer *layer, UIColor *backgroundColor, void (^c
 
         [sheetController addAction:[%c(YTActionSheetAction) actionWithTitle:LOC(@"SaveCommentAsImage") iconImage:YTImageNamed(@"yt_outline_image_24pt") style:0 handler:^ {
             genImageFromLayer(layer, backgroundColor, ^(UIImage *image) {
-                [[PHPhotoLibrary sharedPhotoLibrary] performChanges:^{
-                    PHAssetCreationRequest *request = [PHAssetCreationRequest creationRequestForAssetFromImage:image];
-                    request.creationDate = [NSDate date];
-                } completionHandler:^(BOOL success, NSError *error) {
-                    NSString *message = success ? LOC(@"Saved") : [NSString stringWithFormat:LOC(@"%@: %@"), LOC(@"Error"), error.localizedDescription];
-                    [[%c(YTToastResponderEvent) eventWithMessage:message firstResponder:containerNode.closestViewController] send];
-                }];
+                saveImage(image, containerNode.closestViewController);
             });
         }]];
 
@@ -1195,9 +1194,7 @@ static void genImageFromLayer(CALayer *layer, UIColor *backgroundColor, void (^c
         [self.navigationButton setSizeWithPaddingAndInsets:NO];
     }
 
-    UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(manageTab:)];
-    longPress.minimumPressDuration = 0.3;
-    if ([self.renderer.pivotIdentifier isEqualToString:@"FEwhat_to_watch"]) [self addGestureRecognizer:longPress];
+    if ([self.renderer.pivotIdentifier isEqualToString:@"FEwhat_to_watch"]) addLongPressOnce(self, @selector(manageTab:), 0.3, 1);
 }
 
 %new
@@ -1301,19 +1298,21 @@ BOOL isTabSelected = NO;
 CGFloat rateBeforeSpeedmaster = 1.0;
 
 static void manageSpeedmasterYTLite(UILongPressGestureRecognizer *gesture, YTMainAppVideoPlayerOverlayViewController *delegate, YTInlinePlayerScrubUserEducationView *edu) {
-    NSArray *speedLabels = @[@0, @2.0, @0.25, @0.5, @0.75, @1.0, @1.25, @1.5, @1.75, @2.0, @3.0, @4.0, @5.0];
+    // 0 = disabled, 1 = default (2x), 2+ = position in YTLSpeeds()
+    NSInteger speedIndex = ytlInt(@"speedIndex");
+    float speed = speedIndex < 2 ? 2.0 : [YTLSpeeds()[speedIndex - 2] floatValue];
 
     YTLabel *label = [edu valueForKey:@"_userEducationLabel"];
     edu.labelType = 1;
-    [label setValue:[NSString stringWithFormat:@"%@: %@×", LOC(@"PlaybackSpeed"), speedLabels[ytlInt(@"speedIndex")]] forKey:@"text"];
+    [label setValue:[NSString stringWithFormat:@"%@: %@×", LOC(@"PlaybackSpeed"), @(speed)] forKey:@"text"];
 
     if (gesture.state == UIGestureRecognizerStateBegan) {
         rateBeforeSpeedmaster = delegate.currentPlaybackRate;
-        [delegate setPlaybackRate:[speedLabels[ytlInt(@"speedIndex")] floatValue]];
+        [delegate setPlaybackRate:speed];
         [edu setVisible:YES];
     }
 
-    else if (gesture.state == UIGestureRecognizerStateEnded) {
+    else if (gesture.state == UIGestureRecognizerStateEnded || gesture.state == UIGestureRecognizerStateCancelled) {
         [delegate setPlaybackRate:rateBeforeSpeedmaster];
         [edu setVisible:NO];
     }
@@ -1323,9 +1322,7 @@ static void manageSpeedmasterYTLite(UILongPressGestureRecognizer *gesture, YTMai
 - (void)setSeekAnywherePanGestureRecognizer:(id)arg1 {
     if (ytlInt(@"speedIndex") == 0) return %orig;
 
-    UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(speedmasterYtLite:)];
-    longPress.minimumPressDuration = 0.3;
-    if (ytlInt(@"speedIndex") != 0) [self addGestureRecognizer:longPress];
+    addLongPressOnce(self, @selector(speedmasterYtLite:), 0.3, 1);
 }
 
 %new
@@ -1353,32 +1350,11 @@ static void manageSpeedmasterYTLite(UILongPressGestureRecognizer *gesture, YTMai
 %end
 
 // Fix Albums For Russian Users
-static NSURL *newCoverURL(NSURL *originalURL) {
-    NSDictionary <NSString *, NSString *> *hostsToReplace = @{
-        @"yt3.ggpht.com": @"yt4.ggpht.com",
-        @"yt3.googleusercontent.com": @"yt4.googleusercontent.com",
-    };
-
-    NSString *const replacement = hostsToReplace[originalURL.host];
-    if (ytlBool(@"fixAlbums") && replacement) {
-        NSURLComponents *components = [NSURLComponents componentsWithURL:originalURL resolvingAgainstBaseURL:NO];
-        components.host = replacement;
-        return components.URL;
-    }
-    return originalURL;
-}
-
 %hook YTImageSelectionStrategyImageURLs
 - (id)initWithSelectedImageURL:(NSURL *)selectedImageURL updatedImageURL:(NSURL *)updatedImageURL {
     return %orig(newCoverURL(selectedImageURL), newCoverURL(updatedImageURL));
 }
 %end
-
-// %hook ELMImageDownloader
-// - (id)downloadImageWithURL:(id)arg1 targetSize:(CGSize)arg2 callbackQueue:(id)arg3 downloadProgress:(id)arg4 completion:(id)arg5 {
-//     return %orig(newCoverURL(arg1), arg2, arg3, arg4, arg5);
-// }
-// %end
 
 %ctor {
     if (ytlBool(@"shortsOnlyMode") && (ytlBool(@"removeShorts") || ytlBool(@"reExplore"))) {

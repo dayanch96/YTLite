@@ -53,7 +53,7 @@ on:
 
       tweak_version:
         description: "The version of the tweak to use. Enter the version manually from dayanch96/YTLite/releases or leave default"
-        default: "6.0.2"
+        default: "6.0.3"
         required: true
         type: string
 
@@ -117,20 +117,25 @@ jobs:
 
       - name: Set release names
         id: names
+        env:
+          TWEAK_URL: ${{ inputs.tweak_url }}
+          TWEAK_VERSION: ${{ inputs.tweak_version }}
         run: |
-          if [ -n "${{ inputs.tweak_url }}" ]; then
+          if [ -n "$TWEAK_URL" ]; then
             echo "file=YouTubePlus_Beta.ipa" >> $GITHUB_OUTPUT
             echo "tag=ytp-beta-${{ github.run_number }}" >> $GITHUB_OUTPUT
             echo "title=YouTubePlus Beta (${{ github.run_number }})" >> $GITHUB_OUTPUT
           else
-            echo "file=YouTubePlus_${{ inputs.tweak_version }}.ipa" >> $GITHUB_OUTPUT
+            echo "file=YouTubePlus_${TWEAK_VERSION}.ipa" >> $GITHUB_OUTPUT
             echo "tag=ytp-${{ github.run_number }}" >> $GITHUB_OUTPUT
-            echo "title=YouTubePlus v${{ inputs.tweak_version }} (${{ github.run_number }})" >> $GITHUB_OUTPUT
+            echo "title=YouTubePlus v${TWEAK_VERSION} (${{ github.run_number }})" >> $GITHUB_OUTPUT
           fi
 
       - name: Download and validate IPA
+        env:
+          IPA_URL: ${{ inputs.ipa_url }}
         run: |
-          wget "${{ inputs.ipa_url }}" --no-verbose --tries=3 --retry-connrefused -O youtube.ipa
+          wget "$IPA_URL" --no-verbose --tries=3 --retry-connrefused -O youtube.ipa
           file_type=$(file --mime-type -b youtube.ipa)
           if [[ "$file_type" != "application/x-ios-app" && "$file_type" != "application/zip" ]]; then
             echo "::error::Validation failed: The downloaded file is not a valid IPA. Detected type: $file_type."
@@ -161,12 +166,16 @@ jobs:
         run: pipx install --force https://github.com/asdfzxcvbn/pyzule-rw/archive/740d3716dcd98c20c000f12cdb88f1f0b2a533a4.zip
 
       - name: Inject tweaks into IPA
+        env:
+          OUTPUT_FILE: ${{ steps.names.outputs.file }}
+          DISPLAY_NAME: ${{ inputs.display_name }}
+          BUNDLE_ID: ${{ inputs.bundle_id }}
         run: |
           tweaks="ytplus.deb OpenYouTubeSafariExtension.appex"
           for f in *.deb; do
             [ -f "$f" ] && tweaks="$tweaks $f"
           done
-          cyan -i youtube.ipa -o ${{ steps.names.outputs.file }} -uwef $tweaks -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }}
+          cyan -i youtube.ipa -o "$OUTPUT_FILE" -uwef $tweaks -n "$DISPLAY_NAME" -b "$BUNDLE_ID"
 
       - name: Upload to GitHub Releases
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4

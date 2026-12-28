@@ -6,21 +6,34 @@
 
 static const NSInteger YTLiteSection = 789;
 
-static NSString *GetCacheSize() {
+static NSString *cacheSize = @"…";
+
+// Reads every cached file, so it runs in the background and the row shows the last known size
+static void updateCacheSize(void) {
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        NSString *cachePath = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
+
+        unsigned long long int folderSize = 0;
+        for (NSString *fileName in [[NSFileManager defaultManager] enumeratorAtPath:cachePath]) {
+            NSString *filePath = [cachePath stringByAppendingPathComponent:fileName];
+            folderSize += [[[NSFileManager defaultManager] attributesOfItemAtPath:filePath error:nil] fileSize];
+        }
+
+        NSString *size = [NSByteCountFormatter stringFromByteCount:folderSize countStyle:NSByteCountFormatterCountStyleFile];
+        dispatch_async(dispatch_get_main_queue(), ^{ cacheSize = size; });
+    });
+}
+
+static NSError *clearCache(void) {
+    NSFileManager *fileManager = [NSFileManager defaultManager];
     NSString *cachePath = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
-    NSArray *filesArray = [[NSFileManager defaultManager] subpathsOfDirectoryAtPath:cachePath error:nil];
 
-    unsigned long long int folderSize = 0;
-    for (NSString *fileName in filesArray) {
-        NSString *filePath = [cachePath stringByAppendingPathComponent:fileName];
-        NSDictionary *fileAttributes = [[NSFileManager defaultManager] attributesOfItemAtPath:filePath error:nil];
-        folderSize += [fileAttributes fileSize];
+    NSError *firstError = nil;
+    for (NSString *fileName in [fileManager contentsOfDirectoryAtPath:cachePath error:&firstError]) {
+        NSError *error = nil;
+        if (![fileManager removeItemAtPath:[cachePath stringByAppendingPathComponent:fileName] error:&error] && error.code != NSFileNoSuchFileError && !firstError) firstError = error;
     }
-
-    NSByteCountFormatter *formatter = [[NSByteCountFormatter alloc] init];
-    formatter.countStyle = NSByteCountFormatterCountStyleFile;
-
-    return [formatter stringFromByteCount:folderSize];
+    return firstError;
 }
 
 // Settings
@@ -109,8 +122,35 @@ static NSString *GetCacheSize() {
     }];
 }
 
+%new
+- (YTSettingsSectionItem *)pickerWithTitle:(NSString *)title key:(NSString *)key labels:(NSArray <NSString *> *)labels {
+    YTSettingsViewController *settingsViewController = [self valueForKey:@"_settingsViewControllerDelegate"];
+
+    return [%c(YTSettingsSectionItem) itemWithTitle:LOC(title)
+    accessibilityIdentifier:@"YTLiteSectionItem"
+    detailTextBlock:^NSString *() {
+        return labels[ytlInt(key)];
+    }
+    selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
+        NSMutableArray <YTSettingsSectionItem *> *rows = [NSMutableArray array];
+        for (NSString *label in labels) {
+            [rows addObject:[%c(YTSettingsSectionItem) checkmarkItemWithTitle:label titleDescription:nil selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
+                ytlSetInt((int)arg1, key);
+                [settingsViewController reloadData];
+                return YES;
+            }]];
+        }
+
+        YTSettingsPickerViewController *picker = [[%c(YTSettingsPickerViewController) alloc] initWithNavTitle:LOC(title) pickerSectionTitle:nil rows:rows selectedItemIndex:ytlInt(key) parentResponder:[self parentResponder]];
+        [settingsViewController pushViewController:picker];
+        return YES;
+    }];
+}
+
 %new(v@:@)
 - (void)updateYTLiteSectionWithEntry:(id)entry {
+    updateCacheSize();
+
     NSMutableArray *sectionItems = [NSMutableArray array];
     Class YTSettingsSectionItemClass = %c(YTSettingsSectionItem);
     YTSettingsViewController *settingsViewController = [self valueForKey:@"_settingsViewControllerDelegate"];
@@ -337,116 +377,15 @@ static NSString *GetCacheSize() {
 
         [sectionItems addObject:space];
 
-        YTSettingsSectionItem *speed = [YTSettingsSectionItemClass itemWithTitle:LOC(@"HoldToSpeed")
-        accessibilityIdentifier:@"YTLiteSectionItem"
-        detailTextBlock:^NSString *() {
-            NSArray *speedLabels = @[LOC(@"Disabled"), LOC(@"Default"), @"0.25×", @"0.5×", @"0.75×", @"1.0×", @"1.25×", @"1.5×", @"1.75×", @"2.0×", @"3.0×", @"4.0×", @"5.0×"];
-            return speedLabels[ytlInt(@"speedIndex")];
-        }
-        selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
-            NSMutableArray <YTSettingsSectionItem *> *rows = [NSMutableArray array];
-            NSArray *speedLabels = @[LOC(@"Disable"), LOC(@"Default"), @"0.25×", @"0.5×", @"0.75×", @"1.0×", @"1.25×", @"1.5×", @"1.75×", @"2.0×", @"3.0×", @"4.0×", @"5.0×"];
+        NSMutableArray <NSString *> *speedLabels = [NSMutableArray array];
+        for (NSString *speed in YTLSpeeds()) [speedLabels addObject:[speed stringByAppendingString:@"×"]];
+        NSArray *holdSpeedLabels = [@[LOC(@"Disabled"), LOC(@"Default")] arrayByAddingObjectsFromArray:speedLabels];
+        NSArray *qualityLabels = [@[LOC(@"Default"), LOC(@"Best")] arrayByAddingObjectsFromArray:YTLFixedQualities()];
 
-            for (NSUInteger i = 0; i < speedLabels.count; i++) {
-                NSString *title = speedLabels[i];
-                YTSettingsSectionItem *item = [YTSettingsSectionItemClass checkmarkItemWithTitle:title titleDescription:nil selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
-                    [settingsViewController reloadData];
-                    ytlSetInt((int)arg1, @"speedIndex");
-                    return YES;
-                }];
-
-                [rows addObject:item];
-            }
-
-            YTSettingsPickerViewController *picker = [[%c(YTSettingsPickerViewController) alloc] initWithNavTitle:LOC(@"HoldToSpeed") pickerSectionTitle:nil rows:rows selectedItemIndex:ytlInt(@"speedIndex") parentResponder:[self parentResponder]];
-            [settingsViewController pushViewController:picker];
-            return YES;
-        }];
-
-        [sectionItems addObject:speed];
-
-        YTSettingsSectionItem *autoSpeed = [YTSettingsSectionItemClass itemWithTitle:LOC(@"DefaultPlaybackRate")
-        accessibilityIdentifier:@"YTLiteSectionItem"
-        detailTextBlock:^NSString *() {
-            NSArray *speedLabels = @[@"0.25×", @"0.5×", @"0.75×", @"1.0×", @"1.25×", @"1.5×", @"1.75×", @"2.0×", @"3.0×", @"4.0×", @"5.0×"];
-            return speedLabels[ytlInt(@"autoSpeedIndex")];
-        }
-        selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
-            NSMutableArray <YTSettingsSectionItem *> *rows = [NSMutableArray array];
-            NSArray *speedLabels = @[@"0.25×", @"0.5×", @"0.75×", @"1.0×", @"1.25×", @"1.5×", @"1.75×", @"2.0×", @"3.0×", @"4.0×", @"5.0×"];
-
-            for (NSUInteger i = 0; i < speedLabels.count; i++) {
-                NSString *title = speedLabels[i];
-                YTSettingsSectionItem *item = [YTSettingsSectionItemClass checkmarkItemWithTitle:title titleDescription:nil selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
-                    [settingsViewController reloadData];
-                    ytlSetInt((int)arg1, @"autoSpeedIndex");
-                    return YES;
-                }];
-                [rows addObject:item];
-            }
-
-            YTSettingsPickerViewController *picker = [[%c(YTSettingsPickerViewController) alloc] initWithNavTitle:LOC(@"DefaultPlaybackRate") pickerSectionTitle:nil rows:rows selectedItemIndex:ytlInt(@"autoSpeedIndex") parentResponder:[self parentResponder]];
-            [settingsViewController pushViewController:picker];
-            return YES;
-        }];
-
-        [sectionItems addObject:autoSpeed];
-
-        YTSettingsSectionItem *wifiQuality = [YTSettingsSectionItemClass itemWithTitle:LOC(@"PlaybackQualityOnWiFi")
-        accessibilityIdentifier:@"YTLiteSectionItem"
-        detailTextBlock:^NSString *() {
-            NSArray *qualityLabels = @[LOC(@"Default"), LOC(@"Best"), @"2160p60", @"2160p", @"1440p60", @"1440p", @"1080p60", @"1080p", @"720p60", @"720p", @"480p", @"360p"];
-            return qualityLabels[ytlInt(@"wiFiQualityIndex")];
-        }
-        selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
-            NSMutableArray <YTSettingsSectionItem *> *rows = [NSMutableArray array];
-            NSArray *qualityLabels = @[LOC(@"Default"), LOC(@"Best"), @"2160p60", @"2160p", @"1440p60", @"1440p", @"1080p60", @"1080p", @"720p60", @"720p", @"480p", @"360p"];
-
-            for (NSUInteger i = 0; i < qualityLabels.count; i++) {
-                NSString *title = qualityLabels[i];
-                YTSettingsSectionItem *item = [YTSettingsSectionItemClass checkmarkItemWithTitle:title titleDescription:nil selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
-                    [settingsViewController reloadData];
-                    ytlSetInt((int)arg1, @"wiFiQualityIndex");
-                    return YES;
-                }];
-
-                [rows addObject:item];
-            }
-
-            YTSettingsPickerViewController *picker = [[%c(YTSettingsPickerViewController) alloc] initWithNavTitle:LOC(@"SelectQuality") pickerSectionTitle:nil rows:rows selectedItemIndex:ytlInt(@"wiFiQualityIndex") parentResponder:[self parentResponder]];
-            [settingsViewController pushViewController:picker];
-            return YES;
-        }];
-
-        [sectionItems addObject:wifiQuality];
-
-        YTSettingsSectionItem *cellQuality = [YTSettingsSectionItemClass itemWithTitle:LOC(@"PlaybackQualityOnCellular")
-        accessibilityIdentifier:@"YTLiteSectionItem"
-        detailTextBlock:^NSString *() {
-            NSArray *qualityLabels = @[LOC(@"Default"), LOC(@"Best"), @"2160p60", @"2160p", @"1440p60", @"1440p", @"1080p60", @"1080p", @"720p60", @"720p", @"480p", @"360p"];
-            return qualityLabels[ytlInt(@"cellQualityIndex")];
-        }
-        selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
-            NSMutableArray <YTSettingsSectionItem *> *rows = [NSMutableArray array];
-            NSArray *qualityLabels = @[LOC(@"Default"), LOC(@"Best"), @"2160p60", @"2160p", @"1440p60", @"1440p", @"1080p60", @"1080p", @"720p60", @"720p", @"480p", @"360p"];
-
-            for (NSUInteger i = 0; i < qualityLabels.count; i++) {
-                NSString *title = qualityLabels[i];
-                YTSettingsSectionItem *item = [YTSettingsSectionItemClass checkmarkItemWithTitle:title titleDescription:nil selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
-                    [settingsViewController reloadData];
-                    ytlSetInt((int)arg1, @"cellQualityIndex");
-                    return YES;
-                }];
-
-                [rows addObject:item];
-            }
-
-            YTSettingsPickerViewController *picker = [[%c(YTSettingsPickerViewController) alloc] initWithNavTitle:LOC(@"SelectQuality") pickerSectionTitle:nil rows:rows selectedItemIndex:ytlInt(@"cellQualityIndex") parentResponder:[self parentResponder]];
-            [settingsViewController pushViewController:picker];
-            return YES;
-        }];
-
-        [sectionItems addObject:cellQuality];
+        [sectionItems addObject:[self pickerWithTitle:@"HoldToSpeed" key:@"speedIndex" labels:holdSpeedLabels]];
+        [sectionItems addObject:[self pickerWithTitle:@"DefaultPlaybackRate" key:@"autoSpeedIndex" labels:speedLabels]];
+        [sectionItems addObject:[self pickerWithTitle:@"PlaybackQualityOnWiFi" key:@"wiFiQualityIndex" labels:qualityLabels]];
+        [sectionItems addObject:[self pickerWithTitle:@"PlaybackQualityOnCellular" key:@"cellQualityIndex" labels:qualityLabels]];
 
         YTSettingsSectionItem *startup = [YTSettingsSectionItemClass itemWithTitle:LOC(@"Startup")
         accessibilityIdentifier:@"YTLiteSectionItem"
@@ -560,7 +499,6 @@ static NSString *GetCacheSize() {
         NSArray <YTSettingsSectionItem *> *rows = @[
             [self linkWithTitle:@"PoomSmart" description:@"YouTube-X, YTNoPremium, YTClassicVideoQuality, YTShortsProgress, YTReExplore, SkipContentWarning, YTAutoFullscreen, YouTubeHeaders" link:@"https://github.com/PoomSmart/"],
             [self linkWithTitle:@"MiRO92" description:@"YTNoShorts" link:@"https://github.com/MiRO92/YTNoShorts"],
-            [self linkWithTitle:@"Tony Million" description:@"Reachability" link:@"https://github.com/tonymillion/Reachability"],
             [self linkWithTitle:@"jkhsjdhjs" description:@"YouTube Native Share" link:@"https://github.com/jkhsjdhjs/youtube-native-share"]
         ];
 
@@ -578,13 +516,16 @@ static NSString *GetCacheSize() {
             NSArray <YTSettingsSectionItem *> *rows = @[
                 [self switchWithTitle:@"Advanced" key:@"advancedMode"],
 
-                [%c(YTSettingsSectionItem) itemWithTitle:LOC(@"ClearCache") titleDescription:nil accessibilityIdentifier:@"YTLiteSectionItem" detailTextBlock:^NSString *() { return GetCacheSize(); } selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
+                [%c(YTSettingsSectionItem) itemWithTitle:LOC(@"ClearCache") titleDescription:nil accessibilityIdentifier:@"YTLiteSectionItem" detailTextBlock:^NSString *() { return cacheSize; } selectBlock:^BOOL (YTSettingsCell *cell, NSUInteger arg1) {
                     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-                        NSString *cachePath = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
-                        [[NSFileManager defaultManager] removeItemAtPath:cachePath error:nil];
-                    });
+                        NSError *error = clearCache();
+                        updateCacheSize();
 
-                    [[%c(YTToastResponderEvent) eventWithMessage:LOC(@"Done") firstResponder:[self parentResponder]] send];
+                        dispatch_async(dispatch_get_main_queue(), ^{
+                            NSString *message = error ? [NSString stringWithFormat:@"%@: %@", LOC(@"Error"), error.localizedDescription] : LOC(@"Done");
+                            [[%c(YTToastResponderEvent) eventWithMessage:message firstResponder:[self parentResponder]] send];
+                        });
+                    });
 
                     return YES;
                 }],
@@ -639,7 +580,7 @@ static NSString *GetCacheSize() {
     UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(32, 32)];
     UIImage *image = [renderer imageWithActions:^(UIGraphicsImageRendererContext * _Nonnull rendererContext) {
         UIView *imageView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 32, 32)];
-        UIImageView *iconImageView = [[UIImageView alloc] initWithImage:[UIImage imageWithContentsOfFile:[NSBundle.ytl_defaultBundle pathForResource:iconName ofType:@"png"]]];
+        UIImageView *iconImageView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:iconName inBundle:NSBundle.ytl_defaultBundle compatibleWithTraitCollection:nil]];
         iconImageView.contentMode = UIViewContentModeScaleAspectFit;
         iconImageView.clipsToBounds = YES;
         iconImageView.frame = imageView.bounds;

@@ -695,7 +695,7 @@
 "sb_poi_highlight" = "精彩片段";
 "sb_filler" = "灌水片段";
 
-"SegmentDetected" = "检测到 %@";
+"SegmentDetected" = "检测到 %@。\n%@";
 "SegmentSkipped" = "%@ 已被跳过";
 "SkippedToSegment" = "已跳过 %@";
 "SkipSegment" = "跳过";
@@ -885,7 +885,7 @@
 "Disable" = "禁用";
 "Disabled" = "已禁用";
 "PlaybackSpeed" = "播放速度";
-"SpeedPreserved" = "速度保持";
+"SpeedPreserved" = "速度保持：%@";
 "ResetSpeed" = "重置";
 
 "Toast.Brightness" = "亮度";

@@ -695,7 +695,7 @@
 "sb_poi_highlight" = "phân đoạn nổi bật";
 "sb_filler" = "phân đoạn thêm thắt";
 
-"SegmentDetected" = "Đã phát hiện %@";
+"SegmentDetected" = "Đã phát hiện %@.\n%@";
 "SegmentSkipped" = "Đã bỏ qua %@";
 "SkippedToSegment" = "Đã chuyển đến %@";
 "SkipSegment" = "Bỏ qua";
@@ -885,7 +885,7 @@
 "Disable" = "Tắt";
 "Disabled" = "Tắt";
 "PlaybackSpeed" = "Tốc độ phát";
-"SpeedPreserved" = "Đã giữ tốc độ";
+"SpeedPreserved" = "Đã giữ tốc độ: %@";
 "ResetSpeed" = "Đặt lại";
 
 "Toast.Brightness" = "Độ sáng";

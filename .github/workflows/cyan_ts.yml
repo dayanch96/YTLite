@@ -53,7 +53,7 @@ on:
 
       tweak_version:
         description: "The version of the tweak to use. Enter the version manually from dayanch96/YTLite/releases or leave default"
-        default: "6.0.2"
+        default: "6.0.3"
         required: true
         type: string
 
@@ -103,15 +103,21 @@ jobs:
 
       - name: Generate .cyan file
         if: ${{ inputs.create_cyan }}
+        env:
+          DISPLAY_NAME: ${{ inputs.display_name }}
+          BUNDLE_ID: ${{ inputs.bundle_id }}
+          TWEAK_VERSION: ${{ inputs.tweak_version }}
         run: |
           tweaks="ytplus.deb OpenYouTubeSafariExtension.appex"
           for f in *.deb; do
             [ -f "$f" ] && tweaks="$tweaks $f"
           done
-          cgen -uwef $tweaks -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} -o cyan_YouTubePlus_${{ inputs.tweak_version }}.cyan
+          cgen -uwef $tweaks -n "$DISPLAY_NAME" -b "$BUNDLE_ID" -o "cyan_YouTubePlus_${TWEAK_VERSION}.cyan"
 
       - name: Generate .zip file for TrollFools
         if: ${{ inputs.create_tf }}
+        env:
+          TWEAK_VERSION: ${{ inputs.tweak_version }}
         run: |
           mkdir -p ytp_tf
           for f in *.deb; do
@@ -124,16 +130,18 @@ jobs:
             fi
           done
           cd ytp_tf
-          zip -r "../TrollFools_YouTubePlus_${{ inputs.tweak_version }}.zip" .
+          zip -r "../TrollFools_YouTubePlus_${TWEAK_VERSION}.zip" .
           cd ..
           rm -rf ytp_tf
 
       - name: Set output file list
         id: filelist
+        env:
+          TWEAK_VERSION: ${{ inputs.tweak_version }}
         run: |
           files=""
-          [ "${{ inputs.create_cyan }}" = "true" ] && files="${files}cyan_YouTubePlus_${{ inputs.tweak_version }}.cyan"$'\n'
-          [ "${{ inputs.create_tf }}" = "true" ]   && files="${files}TrollFools_YouTubePlus_${{ inputs.tweak_version }}.zip"$'\n'
+          [ "${{ inputs.create_cyan }}" = "true" ] && files="${files}cyan_YouTubePlus_${TWEAK_VERSION}.cyan"$'\n'
+          [ "${{ inputs.create_tf }}" = "true" ]   && files="${files}TrollFools_YouTubePlus_${TWEAK_VERSION}.zip"$'\n'
           echo -e "files<<EOF" >> $GITHUB_OUTPUT
           echo -e "$files" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT

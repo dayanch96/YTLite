@@ -3,7 +3,7 @@
 #import <Photos/Photos.h>
 #import "Utils/NSBundle+YTLite.h"
 #import "Utils/YTLUserDefaults.h"
-#import "Utils/Reachability.h"
+#import "Utils/YTLPlaybackOptions.h"
 #import "YouTubeHeaders.h"
 
 #define LOC(key) [NSBundle.ytl_defaultBundle localizedStringForKey:key value:nil table:nil]
@@ -23,12 +23,12 @@
 @end
 
 @interface YTSettingsCell ()
-- (void)setIndicatorIcon:(int)icon;
 - (void)setTitleDescription:(id)titleDescription;
 @end
 
 @interface YTSettingsSectionItemManager (Custom)
 - (YTSettingsSectionItem *)switchWithTitle:(NSString *)title key:(NSString *)key;
+- (YTSettingsSectionItem *)pickerWithTitle:(NSString *)title key:(NSString *)key labels:(NSArray <NSString *> *)labels;
 - (YTSettingsSectionItem *)linkWithTitle:(NSString *)title description:(NSString *)description link:(NSString *)link;
 - (UIImage *)resizedImageNamed:(NSString *)iconName;
 @end
@@ -40,7 +40,6 @@
 @interface YTQTMButton ()
 @property (nonatomic, strong, readwrite) YTIButtonRenderer *buttonRenderer;
 - (void)setSizeWithPaddingAndInsets:(BOOL)sizeWithPaddingAndInsets;
-- (BOOL)yt_isVisible;
 @end
 
 @interface YTRightNavigationButtons : UIView
@@ -49,9 +48,6 @@
 @end
 
 @interface YTSearchViewController : UIViewController
-@end
-
-@interface YTNavigationBarTitleView : UIView
 @end
 
 @interface YTChipCloudCell : UICollectionViewCell
@@ -90,10 +86,6 @@
 
 @interface YTScrollableNavigationController : UINavigationController
 @property (nonatomic, weak, readwrite) YTAppViewController *parentViewController;
-@end
-
-@interface YTTabsViewController : UIViewController
-@property (nonatomic, weak, readwrite) YTScrollableNavigationController *navigationController;
 @end
 
 @interface YTIVideoDetails : NSObject
@@ -177,10 +169,6 @@
 @property (nonatomic, weak, readwrite) YTScrollableNavigationController *navigationController;
 @end
 
-@interface YTPivotBarViewController ()
-@property (nonatomic, weak, readwrite) YTShortsPlayerViewController *scrubberDelegate;
-@end
-
 @interface YTEngagementPanelIdentifier : NSObject
 @property (nonatomic, copy, readonly) NSString *identifierString;
 @end
@@ -223,9 +211,6 @@
 @interface YTReelPlayerButton : YTQTMButton
 @end
 
-@interface ELMCellNode
-@end
-
 @interface _ASCollectionViewCell : UICollectionViewCell
 - (id)node;
 @end
@@ -235,9 +220,6 @@
 @end
 
 @interface YTReelTransparentStackView : UIStackView
-@end
-
-@interface YTELMView : UIView
 @end
 
 @interface ASNodeAncestryEnumerator : NSEnumerator
@@ -283,11 +265,9 @@
 @end
 
 @interface YTVarispeedSwitchController : NSObject
-- (void)addActionForOption:(YTVarispeedSwitchControllerOption *)option;
 @end
 
 @interface YTLabel : UILabel
-- (void)setFontAttributes:(id)attributes text:(NSString *)text;
 @end
 
 @interface YTInlinePlayerScrubUserEducationView : UIView
@@ -339,12 +319,10 @@
 
 @interface YTDefaultSheetController : NSObject
 - (void)addAction:(YTActionSheetAction *)action;
-- (void)presentFromView:(UIView *)view animated:(BOOL)animated completion:(void(^)(void))completion;
 - (void)presentFromViewController:(UIViewController *)vc animated:(BOOL)animated completion:(void(^)(void))completion;
 - (void)dismissViewControllerAnimated:(BOOL)animated completion:(void(^)(void))completion;
 
 + (instancetype)sheetControllerWithParentResponder:(id)parentResponder;
-+ (instancetype)sheetControllerWithParentResponder:(id)parentResponder forcedSheetStyle:(NSInteger)style;
 + (instancetype)sheetControllerWithMessage:(NSString *)message delegate:(id)delegate parentResponder:(id)parentResponder;
 + (instancetype)sheetControllerWithMessage:(NSString *)message subMessage:(NSString *)subMessage delegate:(id)delegate parentResponder:(id)parentResponder;
 @end

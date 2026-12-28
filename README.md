@@ -55,6 +55,10 @@ A flexible enhancer for YouTube on iOS, featuring over hundred customizable opti
 > Starting from version 5.2, YTPlus requires a subscription.  
 > The last free version is [5.2b4](https://github.com/dayanch96/YTLite/releases/tag/v5.2b4).
 
+> [!IMPORTANT]
+> The source code in this repository is the old YTLite 3.0.1. The source of the current YouTube Plus (6.x) is not here; the workflows download its ready-made package from Releases.
+> The translations and icons follow the current version, so an app built from this source shows some untranslated names.
+
 ## FAQ
 - [🇺🇸 English FAQ](FAQs/FAQ_EN.md)
 - [🇷🇺 ЧаВо на Русском](FAQs/FAQ_RU.md)

@@ -695,7 +695,7 @@
 "sb_poi_highlight" = "Segment najważniejszego momentu";
 "sb_filler" = "Segment wypełniacza";
 
-"SegmentDetected" = "Wykryto %@";
+"SegmentDetected" = "Wykryto %@.\n%@";
 "SegmentSkipped" = "%@ został pominięty";
 "SkippedToSegment" = "Przeskoczono do %@";
 "SkipSegment" = "Pomiń";
@@ -885,7 +885,7 @@
 "Disable" = "Wyłącz";
 "Disabled" = "Wyłączone";
 "PlaybackSpeed" = "Prędkość odtwarzania";
-"SpeedPreserved" = "Prędkość zachowana";
+"SpeedPreserved" = "Prędkość zachowana: %@";
 "ResetSpeed" = "Resetuj prędkość";
 
 "Toast.Brightness" = "Jasność";

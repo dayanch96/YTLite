@@ -105,15 +105,19 @@ runs:
     - name: Download YouTube Plus (by version)
       if: ${{ inputs.tweak_url == '' && inputs.tweak_version != '' }}
       shell: bash
+      env:
+        TWEAK_VERSION: ${{ inputs.tweak_version }}
       run: |
-        deb_url="https://github.com/dayanch96/YTLite/releases/download/v${{ inputs.tweak_version }}/com.dvntm.ytlite_${{ inputs.tweak_version }}_iphoneos-arm.deb"
+        deb_url="https://github.com/dayanch96/YTLite/releases/download/v${TWEAK_VERSION}/com.dvntm.ytlite_${TWEAK_VERSION}_iphoneos-arm.deb"
         wget "$deb_url" --no-verbose --tries=3 --retry-connrefused -O ytplus.deb
 
     - name: Download YouTube Plus (by URL)
       if: ${{ inputs.tweak_url != '' }}
       shell: bash
+      env:
+        TWEAK_URL: ${{ inputs.tweak_url }}
       run: |
-        wget "${{ inputs.tweak_url }}" --no-verbose --tries=3 --retry-connrefused -O ytplus.deb
+        wget "$TWEAK_URL" --no-verbose --tries=3 --retry-connrefused -O ytplus.deb
         file_type=$(file --mime-type -b ytplus.deb)
         if [[ "$file_type" != "application/vnd.debian.binary-package" ]]; then
           echo "::error::Validation failed: The file is not a valid DEB file. Detected type: $file_type."
@@ -124,11 +128,7 @@ runs:
       if: ${{ steps.flags.outputs.any == 'true' }}
       shell: bash
       run: |
-        if [ -d "$THEOS/include/YouTubeHeader" ]; then
-          cd $THEOS/include/YouTubeHeader && git pull
-        else
-          cd $THEOS/include && git clone --quiet --depth=1 https://github.com/PoomSmart/YouTubeHeader.git
-        fi
+        cd $THEOS/include && git clone --quiet --depth=1 --revision=2a0ce55ecee1df37d7414172488082cb1feeb811 https://github.com/PoomSmart/YouTubeHeader.git
         if [ "${{ inputs.enable_demc }}" = "true" ]; then
           rm -rf "$THEOS/include/YTHeaders"
           cp -r "$THEOS/include/YouTubeHeader" "$THEOS/include/YTHeaders"
@@ -138,51 +138,47 @@ runs:
       if: ${{ steps.flags.outputs.any == 'true' }}
       shell: bash
       run: |
-        if [ -d "$THEOS/include/PSHeader" ]; then
-          cd $THEOS/include/PSHeader && git pull
-        else
-          cd $THEOS/include && git clone --quiet --depth=1 https://github.com/PoomSmart/PSHeader.git
-        fi
+        cd $THEOS/include && git clone --quiet --depth=1 --revision=a2f6a6b8371672edc9cf88ad585fec5b28ae673b https://github.com/PoomSmart/PSHeader.git
 
     - name: Clone YouPiP
       if: ${{ inputs.enable_youpip == 'true' }}
       shell: bash
-      run: git clone --quiet --depth=1 https://github.com/PoomSmart/YouPiP.git
+      run: git clone --quiet --depth=1 --revision=19e34def672a5091f6ed8d270f622fb1d429ab42 https://github.com/PoomSmart/YouPiP.git
 
     - name: Clone YTUHD
       if: ${{ inputs.enable_ytuhd == 'true' }}
       shell: bash
-      run: git clone --quiet --depth=1 https://github.com/Tonwalter888/YTUHD.git
+      run: git clone --quiet --depth=1 --revision=2a8fa43549e0d231fbbf391402166185538c5efb https://github.com/Tonwalter888/YTUHD.git
 
     - name: Clone Return-YouTube-Dislikes
       if: ${{ inputs.enable_ryd == 'true' }}
       shell: bash
-      run: git clone --quiet --depth=1 https://github.com/PoomSmart/Return-YouTube-Dislikes.git
+      run: git clone --quiet --depth=1 --revision=2da4bc93b09b2f7f170e5444f92f5b0edac103d1 https://github.com/PoomSmart/Return-YouTube-Dislikes.git
 
     - name: Clone YTABConfig
       if: ${{ inputs.enable_ytabc == 'true' }}
       shell: bash
-      run: git clone --quiet --depth=1 https://github.com/PoomSmart/YTABConfig.git
+      run: git clone --quiet --depth=1 --revision=b171adb9f1595484eca2ecf9d53e6eb7612c95f3 https://github.com/PoomSmart/YTABConfig.git
 
     - name: Clone YouGroupSettings
       if: ${{ inputs.enable_youpip == 'true' || inputs.enable_ytuhd == 'true' || inputs.enable_yq == 'true' || inputs.enable_ryd == 'true' || inputs.enable_demc == 'true' }}
       shell: bash
-      run: git clone --quiet --depth=1 https://github.com/PoomSmart/YouGroupSettings.git
+      run: git clone --quiet --depth=1 --revision=4697fb3e277303e0d611362982d9ddaea0424485 https://github.com/PoomSmart/YouGroupSettings.git
 
     - name: Clone YouQuality
       if: ${{ inputs.enable_yq == 'true' }}
       shell: bash
-      run: git clone --quiet --depth=1 https://github.com/PoomSmart/YouQuality.git
+      run: git clone --quiet --depth=1 --revision=7fb7967c3ed5b23f6a554f01ca7fa9328633a5c1 https://github.com/PoomSmart/YouQuality.git
 
     - name: Clone YTVideoOverlay
       if: ${{ inputs.enable_yq == 'true' || inputs.enable_youpip == 'true' || inputs.enable_ytuhd == 'true' }}
       shell: bash
-      run: git clone --quiet --depth=1 https://github.com/PoomSmart/YTVideoOverlay.git
+      run: git clone --quiet --depth=1 --revision=161f2b634f1632738f817915f6fdd15afbc7ed90 https://github.com/PoomSmart/YTVideoOverlay.git
 
     - name: Clone DontEatMyContent
       if: ${{ inputs.enable_demc == 'true' }}
       shell: bash
-      run: git clone --quiet --depth=1 https://github.com/therealFoxster/DontEatMyContent.git
+      run: git clone --quiet --depth=1 --revision=176adb9a163741c3cf74d9ad66d55e6643589b30 https://github.com/therealFoxster/DontEatMyContent.git
 
     - name: Build YouPiP
       if: ${{ inputs.enable_youpip == 'true' }}
@@ -243,7 +239,7 @@ runs:
     - name: Clone Open in YouTube (Safari extension)
       shell: bash
       run: |
-        git clone --quiet -n --depth=1 --filter=tree:0 https://github.com/BillyCurtis/OpenYouTubeSafariExtension
+        git clone --quiet -n --depth=1 --revision=f892c955b7fcea42a783d64526a27dd3fa885e0c --filter=tree:0 https://github.com/BillyCurtis/OpenYouTubeSafariExtension
         cd OpenYouTubeSafariExtension
         git sparse-checkout set --no-cone OpenYouTubeSafariExtension.appex
         git checkout
